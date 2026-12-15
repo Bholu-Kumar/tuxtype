@@ -1,140 +1,213 @@
 /*
    braille.c:
 
-   Description: Functions for loading the Braille map and normalising
-                key-chord order before dictionary lookup.
+   Description: Functions for loading the Braille map (UTF-8 safe) and
+                normalising key-chord order before dictionary lookup.
 
-   Copyright 2013.
+   Copyright 2013, 2026.
    Author: Nalin.x.Linux < Nalin.x.Linux@gmail.com >
-   Project email: <tux4kids-tuxtype-dev@lists.alioth.debian.org>
-   Project website: http://tux4kids.alioth.debian.org
-
-   braille.c is part of Tux Typing, a.k.a "tuxtype".
-
-Tux Typing is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation; either version 3 of the License, or
-(at your option) any later version.
-
-Tux Typing is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #include "globals.h"
 #include "braille.h"
+#include "typing_input.h"
+#include <string.h>
+#include <wctype.h>
 
-/* Maximum entries in the braille key→value dictionary (matches array size
- * declared in globals.h / defined in globals.c). */
-#define BRAILLE_MAP_MAX 100
-
-/* Arrange the given disordered key-combination
- * into the canonical order (fdsjkl).
- *
- * This ensures that any permutation of a chord (e.g. "dsf")
- * maps to the same dictionary entry as the canonical form ("fds"). */
 void arrange_in_order(wchar_t *disorder)
 {
+    static const wchar_t order[] = L"fdsjkl";
+    wchar_t temp[BRAILLE_MAP_MAX];
     int iter = 0, i, j, len;
-    /* Allocate wide-char buffers — use sizeof(wchar_t), not sizeof(char). */
-    wchar_t *order = malloc(sizeof(wchar_t) * BRAILLE_MAP_MAX);
-    wchar_t *temp  = malloc(sizeof(wchar_t) * BRAILLE_MAP_MAX);
 
-    if (!order || !temp)
-    {
-        free(order);
-        free(temp);
+    if (!disorder)
         return;
-    }
 
-    wcscpy(order, L"fdsjkl");
-    wcscpy(temp, disorder);
+    wcsncpy(temp, disorder, BRAILLE_MAP_MAX - 1);
+    temp[BRAILLE_MAP_MAX - 1] = L'\0';
 
-    len = wcslen(disorder);
-    disorder[iter] = L'\0';
+    len = (int)wcslen(temp);
+    disorder[0] = L'\0';
 
     for (i = 0; i < 6; i++)
     {
         for (j = 0; j < len; j++)
         {
-            if (order[i] == temp[j])
+            if (order[i] == temp[j] && iter < BRAILLE_MAP_MAX - 1)
             {
-                disorder[iter] = order[i];
-                iter++;
+                disorder[iter++] = order[i];
+                break; /* deduplicate identical dot key */
             }
         }
     }
     disorder[iter] = L'\0';
-
-    free(order);
-    free(temp);
 }
 
+static size_t split_utf8_tokens(char *line, char *tokens[4])
+{
+    size_t count = 0;
+    char *p = line;
 
-/* Braille map loading function
- *
- * The format of the input file is:
- *   keycombination<space>beginning_value<space>middle_value<space>end_value
- *
- * For languages that use the same Braille code for a character at the
- * beginning, middle, and end of a word, all three columns may be identical.
- *
- * The key combination must be written in fdsjkl order
- * (first f, then d, then s, then j, then k, then l). */
-int braille_language_loader(char *language)
+    while (*p != '\0' && count < 4)
+    {
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n')
+            p++;
+        if (*p == '\0')
+            break;
+        tokens[count++] = p;
+        while (*p != '\0' && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n')
+            p++;
+        if (*p != '\0')
+            *p++ = '\0';
+    }
+    return count;
+}
+
+int braille_language_loader(const char *language)
 {
     int iter = 0;
-    FILE *fp;
-    char file[FNLEN * 2 + 16]; /* room for path + "/braille/" + filename */
+    FILE *fp = NULL;
+    char file[FNLEN * 2 + 16];
+    char raw_line[512];
+
+    if (!language || language[0] == '\0')
+        return 0;
 
     snprintf(file, sizeof(file), "%s/braille/%s",
              settings.default_data_path, language);
-    fp = fopen(file, "r");
-
+    fp = fopen(file, "rb");
     if (fp == NULL)
     {
         DEBUGCODE { fprintf(stderr, "braille_language_loader: couldn't open '%s'\n", file); }
         return 0;
     }
 
-    {
-        /* Parse one line at a time so that short lines (2-column format such as
-         * spanish.txt) never bleed into the next line.  fscanf's whitespace
-         * matching treats '\n' the same as ' ', which causes it to silently
-         * consume tokens from subsequent lines when fewer than 4 fields are
-         * present on the current line.  fgetws + swscanf avoid this entirely. */
-        wchar_t line[512];
-        while (iter < BRAILLE_MAP_MAX && fgetws(line, 512, fp) != NULL)
-        {
-            wchar_t k[100]={0}, b[100]={0}, m[100]={0}, e[100]={0};
-            int fields = swscanf(line, L"%99ls %99ls %99ls %99ls", k, b, m, e);
+    /* Always clear previous language / numerical entries before loading */
+    memset(braille_key_value_map, 0, sizeof(braille_key_value_map));
 
-            if (fields == 4)
-            {
-                /* Standard 4-column format: key begin middle end */
-                wcscpy(braille_key_value_map[iter].key,          k);
-                wcscpy(braille_key_value_map[iter].value_begin,  b);
-                wcscpy(braille_key_value_map[iter].value_middle, m);
-                wcscpy(braille_key_value_map[iter].value_end,    e);
+    while (iter < BRAILLE_MAP_MAX && fgets(raw_line, sizeof(raw_line), fp) != NULL)
+    {
+        char *p = raw_line;
+        /* Strip UTF-8 BOM if present on line 1 */
+        if ((unsigned char)p[0] == 0xEF &&
+            (unsigned char)p[1] == 0xBB &&
+            (unsigned char)p[2] == 0xBF)
+        {
+            p += 3;
+        }
+
+        char *tokens[4] = {NULL, NULL, NULL, NULL};
+        size_t fields = split_utf8_tokens(p, tokens);
+
+        if (fields == 4)
+        {
+            TuxInput_DecodeUTF8(tokens[0], braille_key_value_map[iter].key, 100);
+            TuxInput_DecodeUTF8(tokens[1], braille_key_value_map[iter].value_begin, 100);
+            TuxInput_DecodeUTF8(tokens[2], braille_key_value_map[iter].value_middle, 100);
+            TuxInput_DecodeUTF8(tokens[3], braille_key_value_map[iter].value_end, 100);
+            if (braille_key_value_map[iter].key[0] != L'\0')
                 iter++;
-            }
-            else if (fields == 2)
-            {
-                /* 2-column format: key value — replicate value for all positions */
-                wcscpy(braille_key_value_map[iter].key,          k);
-                wcscpy(braille_key_value_map[iter].value_begin,  b);
-                wcscpy(braille_key_value_map[iter].value_middle, b);
-                wcscpy(braille_key_value_map[iter].value_end,    b);
+        }
+        else if (fields == 2)
+        {
+            TuxInput_DecodeUTF8(tokens[0], braille_key_value_map[iter].key, 100);
+            TuxInput_DecodeUTF8(tokens[1], braille_key_value_map[iter].value_begin, 100);
+            wcscpy(braille_key_value_map[iter].value_middle, braille_key_value_map[iter].value_begin);
+            wcscpy(braille_key_value_map[iter].value_end,    braille_key_value_map[iter].value_begin);
+            if (braille_key_value_map[iter].key[0] != L'\0')
                 iter++;
-            }
-            /* fields < 2 or EOF: blank/malformed line — skip silently */
         }
     }
 
     fclose(fp);
-    return 1;
+    return (iter > 0) ? 1 : 0;
+}
+
+int braille_load_theme_map(const char *theme_name, int use_english)
+{
+    char file_name[128];
+
+    if (use_english || !theme_name || theme_name[0] == '\0')
+        return braille_language_loader("english.txt");
+
+    snprintf(file_name, sizeof(file_name), "%s.txt", theme_name);
+    if (braille_language_loader(file_name))
+        return 1;
+
+    /* Script-shared and Latin-language fallbacks */
+    if (strcmp(theme_name, "marathi") == 0 || strcmp(theme_name, "nepali") == 0)
+        return braille_language_loader("hindi.txt");
+
+    if (strcmp(theme_name, "spanish") == 0 || strcmp(theme_name, "asturian") == 0)
+        return braille_language_loader("espanol.txt");
+
+    /* Any remaining theme whose keyboard uses Latin script falls back to English Braille */
+    if (strcmp(theme_name, "russian") != 0 &&
+        strcmp(theme_name, "ukrainian") != 0 &&
+        strcmp(theme_name, "belarussian") != 0 &&
+        strcmp(theme_name, "bulgarian") != 0 &&
+        strcmp(theme_name, "greek") != 0 &&
+        strcmp(theme_name, "hebrew") != 0 &&
+        strcmp(theme_name, "korean") != 0 &&
+        strcmp(theme_name, "thai") != 0)
+    {
+        return braille_language_loader("english.txt");
+    }
+
+    return 0;
+}
+
+int braille_find_entry(wchar_t target_ch, int use_english, int *out_pos)
+{
+    int i;
+    int pass;
+    wchar_t folded;
+
+    (void)use_english;
+    if (target_ch == L'\0')
+        return -1;
+
+    folded = TuxInput_FoldCase(target_ch);
+
+    for (pass = 0; pass < 2; pass++)
+    {
+        for (i = 0; i < BRAILLE_MAP_MAX; i++)
+        {
+            wchar_t vb = braille_key_value_map[i].value_begin[0];
+            wchar_t vm = braille_key_value_map[i].value_middle[0];
+            wchar_t ve = braille_key_value_map[i].value_end[0];
+            int match_b, match_m, match_e;
+
+            if (braille_key_value_map[i].key[0] == L'\0')
+                break;
+
+            if (pass == 0)
+            {
+                match_b = (vb == target_ch);
+                match_m = (vm == target_ch);
+                match_e = (ve == target_ch);
+            }
+            else
+            {
+                match_b = (vb != L'\0' && TuxInput_FoldCase(vb) == folded);
+                match_m = (vm != L'\0' && TuxInput_FoldCase(vm) == folded);
+                match_e = (ve != L'\0' && TuxInput_FoldCase(ve) == folded);
+            }
+
+            if (match_b || match_m || match_e)
+            {
+                if (out_pos)
+                {
+                    if (match_b)
+                        *out_pos = 0;
+                    else if (match_m)
+                        *out_pos = 1;
+                    else
+                        *out_pos = 2;
+                }
+                return i;
+            }
+        }
+    }
+    return -1;
 }

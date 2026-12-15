@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
 
 msgid "Setup Language"
 msgstr "Sprache einrichten"
@@ -109,3 +110,90 @@ msgstr "Zum Desktop beenden"
 msgid "Return to the main menu"
 msgstr "Zurück zum Hauptmenü"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "F5 für Sprachausgabe drücken"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "F9 für Braille-Modus drücken"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Paused!"
+msgstr "Pausiert!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound Effects Volume"
+msgstr "Lautstärke Soundeffekte"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music Volume"
+msgstr "Musiklautstärke"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Sprechtempo"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound & Music Disabled"
+msgstr "Ton und Musik deaktiviert"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Auswählen  |  Pfeiltasten: Anpassen"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press escape again to return to menu"
+msgstr "Esc erneut drücken, um zum Menü zurückzukehren"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press space bar to return to game"
+msgstr "Leertaste drücken, um weiterzuspielen"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Lautstärke Soundeffekte"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Musiklautstärke"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Sprechtempo %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "Spiel pausiert!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "Spiel fortgesetzt!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "Zeit"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "Sek"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "Zeichen"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "Z/Min"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "W/Min"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "Fehler"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "Genauigkeit"

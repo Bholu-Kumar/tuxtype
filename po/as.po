@@ -27,14 +27,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "ৰখোৱা হ'ল!"
+msgstr "খেল ৰখোৱা হ'ল!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "ৰখোৱা হ'ল!"
+msgstr "খেল পুনৰ আৰম্ভ হ'ল!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -50,28 +48,27 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "প্ৰশিক্ষণ"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "পাঠ"
+msgstr "প্ৰাথমিক পাঠ"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
-msgstr ""
+msgstr "বাক্যাংশ টাইপিং"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "মাছৰ গাত থকা আখৰ টিপি টাক্সক মাছ খোৱাত সহায় কৰক"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "ধূমকেতুৰ আখৰ টাইপ কৰি লেজাৰেৰে চহৰসমূহ ৰক্ষা কৰক!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
-msgstr "Space Cadet"
+msgstr "মহাকাশ কেডেট"
 
 #: src/menu.c:51
 msgid "Pilot"
@@ -79,7 +76,7 @@ msgstr "পাইলট"
 
 #: src/menu.c:52
 msgid "Ace"
-msgstr "Ace"
+msgstr "দক্ষ"
 
 #: src/menu.c:53
 msgid "Commander"
@@ -87,54 +84,51 @@ msgstr "কামান্ডাৰ"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "মজলীয়া"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "কঠোৰ"
+msgstr "সৰ্বাধিক কঠিন"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "বৰ্ণমালা আৰু বাক্যাংশ টাইপিং অনুশীলন কৰক"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "প্ৰাথমিক বৰ্ণমালা অনুশীলন কৰক"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "বাক্য টাইপ কৰা অনুশীলন কৰক"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "অতিৰিক্ত বিকল্পসমূহ"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "প্ৰতিষ্ঠাৰ ভাষা"
+msgstr "আপোনাৰ ভাষা নিৰ্ব্বাচন কৰক"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "শব্দ যোগ কৰক বা আঁতৰাওক"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "ব্ৰেইল বিন্দুৰ বাবে আপোনাৰ নিজা চাবি বাছনি কৰক"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "পৰিকল্পনাৰ তথ্য"
+msgstr "প্ৰকল্পৰ তথ্য চাওক"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "ডেস্কটপলৈ ওলাই যাওক"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "মূল সূচীলৈ উভতি যাওক"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -212,38 +206,36 @@ msgstr "অঃ নহয়!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "ছেকেণ্ড"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
 msgid "Time"
-msgstr ""
+msgstr "সময়"
 
 #: src/practice.c:1636
 msgid "Chars"
-msgstr ""
+msgstr "আখৰ"
 
 #: src/practice.c:1640
 msgid "CPM"
-msgstr ""
+msgstr "CPM"
 
 #: src/practice.c:1644
 msgid "WPM"
-msgstr ""
+msgstr "WPM"
 
 #: src/practice.c:1648
 msgid "Errors"
-msgstr ""
+msgstr "ভুল"
 
 #: src/practice.c:1652
 msgid "Accuracy"
-msgstr ""
+msgstr "সঠিকতা"
 
 #: src/practice.c:1786
 msgid "comma"
@@ -289,20 +281,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "মূল সূচী"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "মাছৰ বৰষুণ"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "নিৰ্দেশনাৱলী"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "ধূমকেতু চিকাৰ"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "বিকল্পসমূহ"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "ভাষা নিৰ্ধাৰণ কৰক"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "শব্দ তালিকা সম্পাদনা কৰক"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "ব্ৰেইল চাবি নিৰ্ধাৰণ কৰক"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "প্ৰকল্পৰ তথ্য"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "বাহিৰ ওলাওক"
 
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "মাত সহায়ৰ বাবে F5 টিপক"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ব্ৰেইল মোডৰ বাবে F9 টিপক"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "কথা কোৱাৰ গতি"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: বাছনি  |  কাঁড়: মিলাওক"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "শব্দ প্ৰভাৱৰ উচ্চতা"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "সংগীতৰ উচ্চতা"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "কথা কোৱাৰ গতি %s"

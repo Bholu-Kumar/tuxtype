@@ -49,6 +49,7 @@ set(TUXTYPE_SOURCES
     snow.c
     theme.c
     titlescreen.c
+    typing_input.c
     braille.c
 )
 

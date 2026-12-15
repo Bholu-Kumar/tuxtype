@@ -13,11 +13,11 @@ djl ஔ ௌ ௌ
 l ஃ ௱ ௱
 fs க க க
 sjl ங ங ங
-fj ச ச ச  
+fj ச ச ச
 dk ஞ ஞ ஞ
 dsjkl ட ட ட
 sjkl ண ண ண
-dsjk த த த 
+dsjk த த த
 fsjk ந ந ந
 fdsj ப ப ப
 fsj ம ம ம
@@ -38,9 +38,9 @@ jk ஂ ஂ ஂ
 d , , ,
 dkl . . .
 ds ; ; ;
-dk : : :
+k : : :
 s ' ' '
-dl " " "
+fl " " "
 sl - - -
 dsk ! ! !
 dsl ? ? ?

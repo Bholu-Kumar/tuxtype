@@ -10,8 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
-"20)) ? 1 : 2);;\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);;\n"
 "X-Generator: Virtaal 0.6.1\n"
 
 #: src/laser.c:557
@@ -25,14 +24,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Pauză!"
+msgstr "Joc în pauză!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Pauză!"
+msgstr "Joc reluat!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -48,12 +45,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Antrenament"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Lectii"
+msgstr "Lecții de Bază"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -61,11 +57,11 @@ msgstr "Tastare frază"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Ajută-l pe Tux să mănânce pești apăsând literele de pe ei"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Apără orașele de comete tastând literele de pe ele cu laserul!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -85,54 +81,51 @@ msgstr "Comandant"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Moderat"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Greu"
+msgstr "Cel mai greu"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Exersează alfabetul și tastarea frazelor"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Exersează literele de bază"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Exersează tastarea propozițiilor"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Opțiuni suplimentare"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Setare limbă"
+msgstr "Alege limba dorită"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Adaugă sau elimină cuvinte"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Alege propriile taste pentru punctele Braille"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Info proiect"
+msgstr "Vezi informațiile despre proiect"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Ieșire pe desktop"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Înapoi la meniul principal"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -190,7 +183,7 @@ msgstr "Usor"
 
 #: src/playgame.c:780
 msgid "Medium"
-msgstr "Medium"
+msgstr "Mediu"
 
 #: src/playgame.c:781
 msgid "Hard"
@@ -210,13 +203,11 @@ msgstr "O Nu!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "sec"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -287,12 +278,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Meniu Principal"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Cascada de Pești"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Instrucțiuni"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Atacul Cometelor"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Opțiuni"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Setare Limbă"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Editare Liste de Cuvinte"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Configurare Taste Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Informații Proiect"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Ieșire"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Apasă F5 pentru suport vocal"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Apasă F9 pentru modul Braille"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Viteză vorbire"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Selectare  |  Săgeți: Reglare"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Volum efecte sonore"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Volum muzică"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Viteză vorbire %s"

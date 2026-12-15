@@ -3,7 +3,6 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # Mobin M <mobinmohan@gmail.com>, 2008
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Tux Typing 1.5.16\n"
@@ -28,18 +27,16 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Paused!"
+msgstr "اللعبة متوقفة!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Paused!"
+msgstr "استئناف اللعبة!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
-msgstr "@ovg"
+msgstr "السمك"
 
 #: src/loaders.c:138
 msgid "Braille mode is not available for this language. Braille disabled!"
@@ -51,117 +48,115 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "التدريب"
 
 #: src/menu.c:46
 msgid "Basic Lessons"
-msgstr ""
+msgstr "الدروس الأساسية"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
-msgstr ""
+msgstr "كتابة الجمل"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "ساعد تاكس على أكل السمك بالضغط على الحروف الموجودة عليه"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "دافع عن المدن من المذنبات بكتابة الحروف عليها باستخدام الليزر!"
 
 # "Space Cadet" is level 1 in comet zap
 #: src/menu.c:50
 msgid "Space Cadet"
-msgstr "Space Cadet"
+msgstr "طالب فضائي"
 
 # "Pilot" is level 2 in comet zap
 #: src/menu.c:51
 msgid "Pilot"
-msgstr "Pilot"
+msgstr "طيار"
 
 # "Ace" is level 3 in comet zap
 #: src/menu.c:52
 msgid "Ace"
-msgstr "Ace"
+msgstr "ماهر"
 
 # "Commander" is level 4 in comet zap
 #: src/menu.c:53
 msgid "Commander"
-msgstr "Commander"
+msgstr "قائد"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "معتدل"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Hard"
+msgstr "الأصعب"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "التدرب على الحروف وكتابة الجمل"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "التدرب على الحروف الأساسية"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "التدرب على كتابة الجمل"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "خيارات إضافية"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Setup Language"
+msgstr "اختر لغتك"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "إضافة أو إزالة كلمات"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "اختر مفاتيحك الخاصة لتمثيل نقاط برايل"
 
 #: src/menu.c:63
 msgid "See the project info"
-msgstr ""
+msgstr "عرض معلومات المشروع"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "الخروج إلى سطح المكتب"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "العودة إلى القائمة الرئيسية"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
-msgstr "Sound Effects Volume"
+msgstr "مستوى المؤثرات الصوتية"
 
 #: src/pause.c:298
 msgid "Music Volume"
-msgstr "Music Volume"
+msgstr "مستوى الموسيقى"
 
 #: src/pause.c:309
 msgid "Sound & Music Disabled"
-msgstr "Sound & Music Disabled"
+msgstr "الصوت والموسيقى معطلان"
 
 #: src/pause.c:319
 msgid "Paused!"
-msgstr "Paused!"
+msgstr "متوقف مؤقتاً!"
 
 #: src/pause.c:328
 msgid "Press escape again to return to menu"
-msgstr "Press escape again to return to menu"
+msgstr "اضغط Esc مرة أخرى للعودة إلى القائمة"
 
 #: src/pause.c:337
 msgid "Press space bar to return to game"
-msgstr "Press space bar to return to game"
+msgstr "اضغط مسافة للعودة إلى اللعبة"
 
 #: src/playgame.c:363
 #, fuzzy
@@ -192,15 +187,15 @@ msgstr "G3ank"
 # levels for Cascade game:
 #: src/playgame.c:779
 msgid "Easy"
-msgstr "Tanta."
+msgstr "سهل"
 
 #: src/playgame.c:780
 msgid "Medium"
-msgstr "Medium"
+msgstr "متوسط"
 
 #: src/playgame.c:781
 msgid "Hard"
-msgstr "Hard"
+msgstr "صعب"
 
 # general stuff
 #: src/playgame.c:782
@@ -217,38 +212,36 @@ msgstr "Oh No!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "ثانية"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
 msgid "Time"
-msgstr ""
+msgstr "الوقت"
 
 #: src/practice.c:1636
 msgid "Chars"
-msgstr ""
+msgstr "الأحرف"
 
 #: src/practice.c:1640
 msgid "CPM"
-msgstr ""
+msgstr "حرف/د"
 
 #: src/practice.c:1644
 msgid "WPM"
-msgstr ""
+msgstr "كلمة/د"
 
 #: src/practice.c:1648
 msgid "Errors"
-msgstr ""
+msgstr "الأخطاء"
 
 #: src/practice.c:1652
 msgid "Accuracy"
-msgstr ""
+msgstr "الدقة"
 
 #: src/practice.c:1786
 msgid "comma"
@@ -294,23 +287,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "القائمة الرئيسية"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "شلال الأسماك"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "التعليمات"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "قصف المذنبات"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "الخيارات"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "إعداد اللغة"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "تحرير قوائم الكلمات"
 
-# work in progress stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "إعداد مفاتيح برايل"
 
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "معلومات المشروع"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "خروج"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "اضغط F5 لدعم النطق"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "اضغط F9 لوضع برايل"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "سرعة النطق"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: اختيار  |  الأسهم: ضبط"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "مستوى المؤثرات الصوتية"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "مستوى الموسيقى"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "سرعة النطق %s"

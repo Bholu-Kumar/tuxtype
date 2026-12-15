@@ -15,11 +15,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+"Language: ml_IN\n"
 
 #: src/loaders.c:73 src/pause.c:316
 #, c-format
 msgid "Paused!"
-msgstr "തടസ്സം"
+msgstr "തൽക്കാലം നിർത്തി!"
 
 #: src/loaders.c:74 src/playgame.c:949 src/titlescreen.c:74
 #, c-format
@@ -38,23 +39,23 @@ msgstr "ബുദ്ധിമുട്ടുള്ളത്"
 
 #: src/pause.c:286
 msgid "Sound Effects Volume"
-msgstr "ശബ്ദം"
+msgstr "ശബ്ദങ്ങളുടെ ശബ്ദനിലവാരം"
 
 #: src/pause.c:295
 msgid "Music Volume"
-msgstr "പാട്ടിന്റെ ശബ്ദം"
+msgstr "സംഗീതത്തിന്റെ ശബ്ദനിലവാരം"
 
 #: src/pause.c:306
 msgid "Sound & Music Disabled"
-msgstr "ശബ്ദം പാട്ട് ഇല്ല"
+msgstr "ശബ്ദവും സംഗീതവും നിർജ്ജീവമാക്കി"
 
 #: src/pause.c:325
 msgid "Press escape again to return to menu"
-msgstr "പുറത്തോട്ടുപോകാന്‍ വീണ്ടും Esc കീ അമര്‍ത്തുക"
+msgstr "മെനുവിലേക്ക് മടങ്ങാൻ Esc വീണ്ടും അമർത്തുക"
 
 #: src/pause.c:334
 msgid "Press space bar to return to game"
-msgstr "കളിയില്‍ തിരിച്ചെത്താന്‍ സ്പെയ്സ് കീ അടിക്കുക"
+msgstr "കളിയിലേക്ക് മടങ്ങാൻ സ്പേസ് ബാർ അമർത്തുക"
 
 #: src/playgame.c:945
 msgid "Level"
@@ -156,8 +157,154 @@ msgstr "ഇത് ഇതുവരെ ശരിയാക്കിയിട്ട�
 msgid "Discuss the future of TuxTyping at"
 msgstr "ടക്സ് ടൈപ്പിന്റെ  ഭാവി ചര്‍ച്ചചെയ്യാനായി ഇവിടെ പോകുക"
 
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Training"
+msgstr "പരിശീലനം"
 
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Basic Lessons"
+msgstr "അടിസ്ഥാന പാഠങ്ങള്‍"
 
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Phrase Typing"
+msgstr "വാക്യങ്ങള്‍ ടൈപ്പ് ചെയ്യുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "ബ്രെയ്‌ലി കീകൾ ക്രമീകരിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Help Tux eat fish by pressing the letters on the fish"
+msgstr "അക്ഷരങ്ങൾ അമർത്തി ടക്സിനെ മത്സ്യം കഴിക്കാൻ സഹായിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Return to the main menu"
+msgstr "പ്രധാന മെനുവിലേക്ക് മടങ്ങുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Defend the cities from comets by typing letter on them using laser!"
+msgstr "ലേസർ ഉപയോഗിച്ച് അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്ത് നഗരങ്ങളെ വാൽനക്ഷത്രങ്ങളിൽ നിന്ന് സംരക്ഷിക്കുക!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Moderate"
+msgstr "ഇടത്തരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hardest"
+msgstr "ഏറ്റവും ബുദ്ധിമുട്ടുള്ളത്"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train alphabets and phrase typing"
+msgstr "അക്ഷരമാലയും വാക്യങ്ങളും ടൈപ്പ് ചെയ്യാൻ പരിശീലിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train basic alphabets"
+msgstr "അടിസ്ഥാന അക്ഷരങ്ങൾ പരിശീലിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train typing sentences"
+msgstr "വാക്യങ്ങൾ ടൈപ്പ് ചെയ്യാൻ പരിശീലിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Additional options"
+msgstr "കൂടുതൽ ഐച്ഛികങ്ങൾ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Set your language"
+msgstr "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Add or remove words"
+msgstr "വാക്കുകൾ ചേർക്കുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Choose your own keys for representing braille dots"
+msgstr "ബ്രെയ്‌ലി ബിന്ദുക്കൾക്ക് സ്വന്തമായി കീകൾ തിരഞ്ഞെടുക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "See the project info"
+msgstr "പദ്ധതിയുടെ വിവരങ്ങൾ കാണുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Exit to your desktop"
+msgstr "ഡെസ്ക്ടോപ്പിലേക്ക് മടങ്ങുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "ശബ്ദ സഹായത്തിനായി F5 അമർത്തുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ബ്രെയ്‌ലി മോഡിനായി F9 അമർത്തുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "സംസാര വേഗത"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: തിരഞ്ഞെടുക്കുക  |  അമ്പടയാളങ്ങൾ: ക്രമീകരിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "ശബ്ദങ്ങളുടെ ശബ്ദനിലവാരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "സംഗീതത്തിന്റെ ശബ്ദനിലവാരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "സംസാര വേഗത %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "കളി താൽക്കാലം നിർത്തി!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "കളി പുനരാരംഭിച്ചു!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "സമയം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "സെക്കന്റ്"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "അക്ഷരങ്ങൾ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "CPM"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "WPM"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "തെറ്റുകൾ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "കൃത്യത"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Braille output enabled"
+msgstr "ബ്രെയ്‌ലി ഔട്ട്‌പുട്ട് സജ്ജമാക്കി"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Braille output disabled"
+msgstr "ബ്രെയ്‌ലി ഔട്ട്‌പുട്ട് നിർജ്ജീവമാക്കി"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Text to speech enabled."
+msgstr "ടെക്സ്റ്റ്-ടു-സ്പീച്ച് സജ്ജമാക്കി."
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Text to speech disabled."
+msgstr "ടെക്സ്റ്റ്-ടു-സ്പീച്ച് നിർജ്ജീവമാക്കി."

@@ -6,15 +6,15 @@ sjl ങ ങ ങ
 fj ച ച ച
 djk ജ ജ ജ
 fl ഛ ഛ ഛ
-skl ഝ ഝ '
-dk ഞ ഞ :
+skl ഝ ഝ ഝ
+dk ഞ ഞ ഞ
 dsjk ത ത ത
 fjkl ഥ ഥ ഥ
 fjk ദ ദ ദ
 dsjl ധ ധ ധ
 fsjk ന ന ന
 fdsj പ പ പ
-dsk ഫ ഫ !
+dsk ഫ ഫ ഫ
 fsj മ മ മ
 dsjkl ട ട ട
 djkl ഠ ഠ ഠ
@@ -46,7 +46,7 @@ fk ഏ േ േ
 sj ഐ ൈ ൈ
 fsjl ഒ ൊ ൊ
 fsk ഓ ോ ോ
-djl ഔ ൗ ൗ
+djl ഔ ൌ ൗ
 kl ം ം ം
 j ് ് ്
 dskl ( ) )
@@ -56,5 +56,4 @@ dkl . . .
 ds ; ; ;
 s ' ' '
 sl - - -
-dsl ? ? ?
 fskl ‍ ‍ ‍

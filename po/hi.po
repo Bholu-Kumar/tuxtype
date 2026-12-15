@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
 
 msgid "Setup Language"
 msgstr "भाषा सेट करें"
@@ -109,3 +110,111 @@ msgstr "डेस्कटॉप पर वापस जाएँ"
 msgid "Return to the main menu"
 msgstr "मुख्य मेनू पर वापस जाएँ"
 
+msgid "Time"
+msgstr "समय"
+
+msgid "sec"
+msgstr "सेकंड"
+
+msgid "Chars"
+msgstr "अक्षर"
+
+msgid "CPM"
+msgstr "CPM"
+
+msgid "WPM"
+msgstr "WPM"
+
+msgid "Errors"
+msgstr "त्रुटियाँ"
+
+msgid "Accuracy"
+msgstr "सटीकता"
+
+msgid "Paused!"
+msgstr "विराम!"
+
+msgid "Sound Effects Volume"
+msgstr "ध्वनि प्रभाव वॉल्यूम"
+
+msgid "Music Volume"
+msgstr "संगीत वॉल्यूम"
+
+msgid "Speech Rate"
+msgstr "वाचन गति"
+
+msgid "Sound & Music Disabled"
+msgstr "ध्वनि और संगीत अक्षम हैं"
+
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: चुनें  |  तीर कुंजी: बदलें"
+
+msgid "Press escape again to return to menu"
+msgstr "मेनू पर लौटने के लिए फिर से Esc दबाएँ"
+
+msgid "Press space bar to return to game"
+msgstr "खेल पर लौटने के लिए Space दबाएँ"
+
+msgid "Level"
+msgstr "स्तर"
+
+msgid "Lives"
+msgstr "जीवन"
+
+msgid "Fish"
+msgstr "मछली"
+
+msgid "Practice"
+msgstr "अभ्यास"
+
+msgid "Congratulations"
+msgstr "बधाई हो"
+
+msgid "Oh No!"
+msgstr "ओह नहीं!"
+
+msgid "SCORE"
+msgstr "स्कोर"
+
+msgid "WAVE"
+msgstr "तरंग"
+
+msgid "OK"
+msgstr "ठीक है"
+
+msgid "CANCEL"
+msgstr "रद्द करें"
+
+msgid "NEVERMIND"
+msgstr "रहने दें"
+
+msgid "Word List Editor:"
+msgstr "शब्द सूची संपादक:"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "वाक् सहायता के लिए F5 दबाएँ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ब्रेल मोड के लिए F9 दबाएँ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "ध्वनि प्रभाव वॉल्यूम"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "संगीत वॉल्यूम"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "वाक् गति %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "खेल रोका गया!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "खेल फिर से शुरू!"

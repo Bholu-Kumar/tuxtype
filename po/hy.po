@@ -1,0 +1,240 @@
+# Armenian translations for Tux Typing package.
+# Copyright (C) 2026 Tux Typing
+# This file is distributed under the same license as the Tux Typing package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tux Typing 3.0.1\n"
+"Report-Msgid-Bugs-To: tux4kids-tuxtype-dev@lists.alioth.debian.org\n"
+"POT-Creation-Date: 2026-12-09 12:00+0530\n"
+"PO-Revision-Date: 2026-12-09 12:00+0530\n"
+"Last-Translator: Zendalona Accessibility <info@zendalona.com>\n"
+"Language-Team: Armenian\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Գլխավոր մենյու"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Ձկների անձրև"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Easy"
+msgstr "Հեշտ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Medium"
+msgstr "Միջին"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hard"
+msgstr "Դժվար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Ցուցումներ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Գիսաստղերի որս"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Space Cadet"
+msgstr "Տիեզերական կադետ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pilot"
+msgstr "Օդաչու"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Ace"
+msgstr "Վարպետ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Commander"
+msgstr "Հրամանատար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Training"
+msgstr "Վարժանք"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Basic Lessons"
+msgstr "Հիմնական դասեր"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Phrase Typing"
+msgstr "Նախադասությունների մուտքագրում"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Կարգավորումներ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Ընտրել լեզուն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Խմբագրել բառացանկը"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Կարգավորել Բրայլի ստեղները"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Նախագծի մասին"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Ելք"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Help Tux eat fish by pressing the letters on the fish"
+msgstr "Օգնիր Տուքսին ուտել ձկներին՝ սեղմելով նրանց վրայի տառերը"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Return to the main menu"
+msgstr "Վերադառնալ գլխավոր մենյու"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Defend the cities from comets by typing letter on them using laser!"
+msgstr "Պաշտպանիր քաղաքները գիսաստղերից՝ լազերով մուտքագրելով դրանց տառերը"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Moderate"
+msgstr "Միջին"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hardest"
+msgstr "Ամենադժվար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train alphabets and phrase typing"
+msgstr "Մարզել այբուբենը և նախադասությունները"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train basic alphabets"
+msgstr "Մարզել հիմնական տառերը"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train typing sentences"
+msgstr "Մարզել նախադասություններ մուտքագրելը"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Additional options"
+msgstr "Լրացուցիչ ընտրանքներ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Set your language"
+msgstr "Ընտրեք ձեր լեզուն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Add or remove words"
+msgstr "Ավելացնել կամ հեռացնել բառեր"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Choose your own keys for representing braille dots"
+msgstr "Ընտրեք ձեր ստեղները Բրայլի կետերի համար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "See the project info"
+msgstr "Դիտել նախագծի տեղեկությունները"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Exit to your desktop"
+msgstr "Դուրս գալ աշխատասեղան"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Սեղմեք F5՝ ձայնային աջակցության համար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Սեղմեք F9՝ Բրայլի ռեժիմի համար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Paused!"
+msgstr "Դադարեցված է"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound Effects Volume"
+msgstr "Ձայնային էֆեկտների բարձրություն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music Volume"
+msgstr "Երաժշտության բարձրություն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Խոսքի արագություն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound & Music Disabled"
+msgstr "Ձայնն ու երաժշտությունն անջատված են"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab. Ընտրել  |  Սլաքներ. Կարգավորել"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press escape again to return to menu"
+msgstr "Կրկին սեղմեք Esc՝ մենյու վերադառնալու համար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press space bar to return to game"
+msgstr "Սեղմեք բացատը՝ խաղին վերադառնալու համար"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Ձայնային էֆեկտների բարձրություն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Երաժշտության բարձրություն"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Խոսքի արագություն %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "Խաղը դադարեցված է"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "Խաղը վերսկսվեց"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "Ժամանակ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "վրկ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "Նիշեր"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "Նիշ/ր"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "Բառ/ր"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "Սխալներ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "Ճշգրտություն"

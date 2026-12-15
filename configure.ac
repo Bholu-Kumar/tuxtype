@@ -1,5 +1,5 @@
 # Process this file with autoconf to produce a configure script.
-AC_INIT([Tux Typing],[3.0.0],[tux4kids-tuxtype-dev@lists.alioth.debian.org],[tuxtype])
+AC_INIT([Tux Typing],[3.0.1],[tux4kids-tuxtype-dev@lists.alioth.debian.org],[tuxtype])
 AC_CONFIG_SRCDIR([src/playgame.c])
 
 AC_PREREQ(2.61)
@@ -339,6 +339,7 @@ data/themes/gujarati/words/Makefile
 data/themes/hebrew/Makefile
 data/themes/hebrew/words/Makefile
 data/themes/hindi/Makefile
+data/themes/hindi/scripts/Makefile
 data/themes/hindi/words/Makefile
 data/themes/hungarian/Makefile
 data/themes/hungarian/images/Makefile

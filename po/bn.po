@@ -1,0 +1,240 @@
+# Bengali translations for Tux Typing package.
+# Copyright (C) 2026 Tux Typing
+# This file is distributed under the same license as the Tux Typing package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tux Typing 3.0.1\n"
+"Report-Msgid-Bugs-To: tux4kids-tuxtype-dev@lists.alioth.debian.org\n"
+"POT-Creation-Date: 2026-12-09 12:00+0530\n"
+"PO-Revision-Date: 2026-12-09 12:00+0530\n"
+"Last-Translator: Zendalona Accessibility <info@zendalona.com>\n"
+"Language-Team: Bengali\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "প্রধান মেনু"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "মাছের ঝরনা"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Easy"
+msgstr "সহজ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Medium"
+msgstr "মাঝারি"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hard"
+msgstr "কঠিন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "নির্দেশাবলী"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "ধূমকেতু শিকার"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Space Cadet"
+msgstr "মহাকাশ ক্যাডেট"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pilot"
+msgstr "পাইলট"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Ace"
+msgstr "দক্ষ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Commander"
+msgstr "কমান্ডার"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Training"
+msgstr "প্রশিক্ষণ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Basic Lessons"
+msgstr "মৌলিক পাঠ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Phrase Typing"
+msgstr "বাক্যাংশ টাইপিং"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "বিকল্পসমূহ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "ভাষা নির্ধারণ করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "শব্দ তালিকা সম্পাদনা করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "ব্রেইল কী নির্ধারণ করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "প্রকল্পের তথ্য"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "প্রস্থান"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Help Tux eat fish by pressing the letters on the fish"
+msgstr "মাছের গায়ে লেখা অক্ষর টিপে টাক্সকে মাছ খেতে সাহায্য করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Return to the main menu"
+msgstr "প্রধান মেনুতে ফিরে যান"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Defend the cities from comets by typing letter on them using laser!"
+msgstr "ধূমকেতুর অক্ষর টাইপ করে লেজার দিয়ে শহরগুলো রক্ষা করুন!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Moderate"
+msgstr "মাঝারি"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hardest"
+msgstr "সবচেয়ে কঠিন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train alphabets and phrase typing"
+msgstr "বর্ণমালা এবং বাক্যাংশ টাইপিং অনুশীলন করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train basic alphabets"
+msgstr "মৌলিক বর্ণমালা অনুশীলন করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train typing sentences"
+msgstr "বাক্য টাইপ করা অনুশীলন করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Additional options"
+msgstr "অতিরিক্ত বিকল্প"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Set your language"
+msgstr "আপনার ভাষা নির্বাচন করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Add or remove words"
+msgstr "শব্দ যোগ করুন বা সরান"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Choose your own keys for representing braille dots"
+msgstr "ব্রেইল বিন্দুর জন্য আপনার নিজস্ব কী নির্বাচন করুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "See the project info"
+msgstr "প্রকল্পের তথ্য দেখুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Exit to your desktop"
+msgstr "ডেস্কটপে ফিরে যান"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "বাক্‌ সহায়তার জন্য F5 চাপুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ব্রেইল মোডের জন্য F9 চাপুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Paused!"
+msgstr "বিরতি!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound Effects Volume"
+msgstr "শব্দ প্রভাবের মাত্রা"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music Volume"
+msgstr "সঙ্গীতের মাত্রা"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "কথার গতি"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound & Music Disabled"
+msgstr "শব্দ এবং সঙ্গীত নিষ্ক্রিয়"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: নির্বাচন  |  তীর চিহ্ন: সমন্বয়"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press escape again to return to menu"
+msgstr "মেনুতে ফিরতে আবার Esc চাপুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press space bar to return to game"
+msgstr "খেলায় ফিরতে স্পেস বার চাপুন"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "শব্দ প্রভাবের মাত্রা"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "সঙ্গীতের মাত্রা"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "কথার গতি %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "খেলা থামানো হয়েছে!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "খেলা পুনরায় শুরু!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "সময়"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "সেকেন্ড"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "অক্ষর"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "অক্ষর/মিনিট"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "শব্দ/মিনিট"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "ভুল"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "সঠিকতা"

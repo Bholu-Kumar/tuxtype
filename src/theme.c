@@ -204,7 +204,6 @@ void ChooseTheme(void)
                 /* --- english --- */
                 SetupPaths(NULL);
               }
-              T4K_PrerenderAll();
 
               stop = 1;
               break;
@@ -234,7 +233,6 @@ void ChooseTheme(void)
               /* --- English --- */
               SetupPaths(NULL);
             }
-            T4K_PrerenderAll();
 
             stop = 1;
             break;

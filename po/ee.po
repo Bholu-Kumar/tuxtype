@@ -185,9 +185,106 @@ msgstr "See funktsioon pole veel valmis"
 msgid "Discuss the future of TuxTyping at"
 msgstr "Arutage Tuxtyping tulevikku aadressil"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Training"
+msgstr "Treening"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Basic Lessons"
+msgstr "Põhitunnid"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Määra Braille klahvid"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Help Tux eat fish by pressing the letters on the fish"
+msgstr "Aita Tuxil kalu süüa, vajutades kaladel olevaid tähti"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Return to the main menu"
+msgstr "Tagasi peamenüüsse"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Defend the cities from comets by typing letter on them using laser!"
+msgstr "Kaitse linnu komeetide eest, tippides neil olevad tähed laseriga!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Moderate"
+msgstr "Keskmine"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hardest"
+msgstr "Kõige raskem"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train alphabets and phrase typing"
+msgstr "Harjuta tähestikku ja lausete tippimist"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train basic alphabets"
+msgstr "Harjuta põhitähti"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train typing sentences"
+msgstr "Harjuta lausete kirjutamist"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Additional options"
+msgstr "Lisavalikud"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Set your language"
+msgstr "Vali oma keel"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Add or remove words"
+msgstr "Lisa või eemalda sõnu"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Choose your own keys for representing braille dots"
+msgstr "Vali oma klahvid Braille punktide jaoks"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "See the project info"
+msgstr "Vaata projekti teavet"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Exit to your desktop"
+msgstr "Välju töölauale"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Kõnetoe jaoks vajuta F5"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Braille režiimi jaoks vajuta F9"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Kõne kiirus"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Vali  |  Nooled: Reguleeri"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Heliefektide tugevus"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Muusika tugevus"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Kõne kiirus %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "Mäng peatatud!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "Mäng jätkub!"

@@ -3,7 +3,6 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # mizany  <piusekaikokoi@gmail.com>, 2019
 # Apetole <jeniffer.apetole12@gmail.com>
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Tux Typing 1.5.16\n"
@@ -28,14 +27,14 @@ msgstr "Etoil lo ang'akiro ana karunok"
 #: src/pause.c:298
 msgid "Music Volume"
 msgstr "Etoil a kimaruko"
-        
+
 #: src/pause.c:309
 msgid "Sound & Music Disabled"
 msgstr "Etoil lo ebur etowae"
-      
+
 #: src/pause.c:319
 msgid "Paused!"
-msgstr "Akitowo"
+msgstr "Akitowo!"
 
 #: src/pause.c:328
 msgid "Press escape again to return to menu"
@@ -89,15 +88,15 @@ msgstr "Alongisat"
 
 #: src/practice.c:1444
 msgid "Chars"
-msgstr "Vibambo"
+msgstr "Ngakiro"
 
 #: src/practice.c:1448
 msgid "CPM"
-msgstr "Akichamakin akibod eesipid"
+msgstr "CPM"
 
 #: src/practice.c:1452
 msgid "WPM"
-msgstr "Ngakiro adankat apei"
+msgstr "WPM"
 
 #: src/practice.c:1456
 msgid "Errors"
@@ -196,3 +195,107 @@ msgstr "Akitowop a ng'akiro"
 
 msgid "Setup Keyboard"
 msgstr "Toseu ngarekineta akiibod"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Training"
+msgstr "Akitatamikin"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Basic Lessons"
+msgstr "Ngakilasia na ekingaren"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Toseu ngarekineta Braille"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Help Tux eat fish by pressing the letters on the fish"
+msgstr "Kingarakin Tux enyam ngikolia kotere ikicamakin ngakiro alu iyaka"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Return to the main menu"
+msgstr "Tobongoki akisiekinet naapolon"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Defend the cities from comets by typing letter on them using laser!"
+msgstr "Kidar ngitaunin anyoun ngikanyer kotere akicamakin ngakiro!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Moderate"
+msgstr "Nakidingos"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hardest"
+msgstr "Egogong noi"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train alphabets and phrase typing"
+msgstr "Kitatamikin ngakiro ka ngakirosin"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train basic alphabets"
+msgstr "Kitatamikin ngakiro na ekingaren"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train typing sentences"
+msgstr "Kitatamikin akicamakin ngakiro"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Additional options"
+msgstr "Ngadi nache"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Set your language"
+msgstr "Toseu ekon ngalugae"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Add or remove words"
+msgstr "Kitonokor kori todem ngakiro"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Choose your own keys for representing braille dots"
+msgstr "Toseu ngarekineta kon anuka Braille"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "See the project info"
+msgstr "Kianyuna alimoret eetic"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Exit to your desktop"
+msgstr "Toloma nakingaren"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Kicamak F5 kotere etoil ngolo irworoi"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Kicamak F9 kotere Braille"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Epejau lo irworoi"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Toseu  |  Ngakiro: Todot"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Etoil lo ang'akiro ana karunok"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Etoil a kimaruko"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Epejau lo irworoi %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "Akitowo ebolia!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "Etamoi ebolia!"

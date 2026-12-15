@@ -1,0 +1,240 @@
+# Marathi translations for Tux Typing package.
+# Copyright (C) 2026 Tux Typing
+# This file is distributed under the same license as the Tux Typing package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tux Typing 3.0.1\n"
+"Report-Msgid-Bugs-To: tux4kids-tuxtype-dev@lists.alioth.debian.org\n"
+"POT-Creation-Date: 2026-12-09 12:00+0530\n"
+"PO-Revision-Date: 2026-12-09 12:00+0530\n"
+"Last-Translator: Zendalona Accessibility <info@zendalona.com>\n"
+"Language-Team: Marathi\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "मुख्य मेन्यू"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "माशांचा धबधबा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Easy"
+msgstr "सोपे"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Medium"
+msgstr "मध्यम"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hard"
+msgstr "कठीण"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "सूचना"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "धूमकेतू प्रहार"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Space Cadet"
+msgstr "अंतराळ छात्र"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pilot"
+msgstr "वैमानिक"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Ace"
+msgstr "तरबेज"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Commander"
+msgstr "सेनापती"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Training"
+msgstr "प्रशिक्षण"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Basic Lessons"
+msgstr "प्राथमिक धडे"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Phrase Typing"
+msgstr "वाक्यप्रचार टंकलेखन"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "पर्याय"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "भाषा निवडा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "शब्द सूची संपादित करा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "ब्रेल कळा ठरवा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "प्रकल्प माहिती"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "बाहेर पडा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Help Tux eat fish by pressing the letters on the fish"
+msgstr "माशांवरील अक्षरे दाबून टक्सला मासे खाण्यास मदत करा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Return to the main menu"
+msgstr "मुख्य मेन्यूवर परत जा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Defend the cities from comets by typing letter on them using laser!"
+msgstr "धूमकेतूंवरील अक्षरे टाइप करून लेझरने शहरांचे रक्षण करा!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Moderate"
+msgstr "मध्यम"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Hardest"
+msgstr "अतिशय कठीण"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train alphabets and phrase typing"
+msgstr "मुळाक्षरे आणि वाक्य टंकलेखनाचा सराव करा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train basic alphabets"
+msgstr "मुळाक्षरांचा सराव करा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Train typing sentences"
+msgstr "वाक्य टाइप करण्याचा सराव करा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Additional options"
+msgstr "अतिरिक्त पर्याय"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Set your language"
+msgstr "तुमची भाषा निवडा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Add or remove words"
+msgstr "शब्द जोडा किंवा काढा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Choose your own keys for representing braille dots"
+msgstr "ब्रेल बिंदूंसाठी तुमच्या आवडीच्या कळा निवडा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "See the project info"
+msgstr "प्रकल्पाची माहिती पहा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Exit to your desktop"
+msgstr "डेस्कटॉपवर बाहेर पडा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "ध्वनी मदतीसाठी F5 दाबा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ब्रेल मोडसाठी F9 दाबा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Paused!"
+msgstr "थांबवले!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound Effects Volume"
+msgstr "ध्वनी आवाज पातळी"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music Volume"
+msgstr "संगीत आवाज पातळी"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "बोलण्याचा वेग"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound & Music Disabled"
+msgstr "ध्वनी आणि संगीत बंद"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: निवडा  |  बाण कळा: बदला"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press escape again to return to menu"
+msgstr "मेन्यूवर परत जाण्यासाठी पुन्हा Esc दाबा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press space bar to return to game"
+msgstr "खेळात परत येण्यासाठी स्पेस बार दाबा"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "ध्वनी आवाज पातळी"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "संगीत आवाज पातळी"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "बोलण्याचा वेग %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "खेळ थांबवला!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "खेळ पुन्हा सुरू!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "वेळ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "सेकंद"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "अक्षरे"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "अक्षरे/मि"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "शब्द/मि"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "चुका"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "अचूकता"

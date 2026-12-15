@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: ta\n"
 
 msgid "Setup Language"
 msgstr "மொழியை அமை"
@@ -109,3 +110,111 @@ msgstr "திரைக்குச் செல்லவும்"
 msgid "Return to the main menu"
 msgstr "முதன்மை மெனுவிற்குத் திரும்பவும்"
 
+msgid "Time"
+msgstr "நேரம்"
+
+msgid "sec"
+msgstr "விநாடி"
+
+msgid "Chars"
+msgstr "எழுத்துகள்"
+
+msgid "CPM"
+msgstr "CPM"
+
+msgid "WPM"
+msgstr "WPM"
+
+msgid "Errors"
+msgstr "பிழைகள்"
+
+msgid "Accuracy"
+msgstr "துல்லியம்"
+
+msgid "Paused!"
+msgstr "இடைநிறுத்தம்!"
+
+msgid "Sound Effects Volume"
+msgstr "ஒலி விளைவு அளவு"
+
+msgid "Music Volume"
+msgstr "இசை அளவு"
+
+msgid "Speech Rate"
+msgstr "பேச்சு வேகம்"
+
+msgid "Sound & Music Disabled"
+msgstr "ஒலி மற்றும் இசை முடக்கப்பட்டது"
+
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: தேர்ந்தெடு  |  அம்பு: மாற்று"
+
+msgid "Press escape again to return to menu"
+msgstr "மெனுவிற்குத் திரும்ப Esc அழுத்தவும்"
+
+msgid "Press space bar to return to game"
+msgstr "விளையாட்டிற்குத் திரும்ப Space அழுத்தவும்"
+
+msgid "Level"
+msgstr "நிலை"
+
+msgid "Lives"
+msgstr "உயிர்கள்"
+
+msgid "Fish"
+msgstr "மீன்"
+
+msgid "Practice"
+msgstr "பயிற்சி"
+
+msgid "Congratulations"
+msgstr "வாழ்த்துகள்"
+
+msgid "Oh No!"
+msgstr "ஐயோ!"
+
+msgid "SCORE"
+msgstr "மதிப்பெண்"
+
+msgid "WAVE"
+msgstr "அலை"
+
+msgid "OK"
+msgstr "சரி"
+
+msgid "CANCEL"
+msgstr "ரத்து"
+
+msgid "NEVERMIND"
+msgstr "வேண்டாம்"
+
+msgid "Word List Editor:"
+msgstr "சொல் பட்டியல் திருத்தி:"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "பேச்சு உதவிக்கு F5 அழுத்தவும்"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "பிரெய்லி முறைக்கு F9 அழுத்தவும்"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "ஒலி விளைவுகளின் ஒலியளவு"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "இசை ஒலியளவு"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "பேச்சு வேகம் %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "விளையாட்டு இடைநிறுத்தப்பட்டது!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "விளையாட்டு தொடர்ந்தது!"

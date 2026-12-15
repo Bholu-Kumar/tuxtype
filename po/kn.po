@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: kn\n"
 
 msgid "Setup Language"
 msgstr "ಭಾಷೆಯನ್ನು ಹೊಂದಿಸಿ"
@@ -109,3 +110,90 @@ msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ನಿರ್ಗಮಿಸಿ"
 msgid "Return to the main menu"
 msgstr "ಮುಖ್ಯ ಮೆನುಗೆ ಹಿಂತಿರುಗಿ"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "ಧ್ವನಿ ಸಹಾಯಕ್ಕಾಗಿ F5 ಒತ್ತಿರಿ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ಬ್ರೈಲ್ ಮೋಡ್‌ಗಾಗಿ F9 ಒತ್ತಿರಿ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Paused!"
+msgstr "ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound Effects Volume"
+msgstr "ಧ್ವನಿ ಪರಿಣಾಮಗಳ ಪ್ರಮಾಣ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music Volume"
+msgstr "ಸಂಗೀತದ ಪ್ರಮಾಣ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "ಮಾತಿನ ವೇಗ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound & Music Disabled"
+msgstr "ಧ್ವನಿ ಮತ್ತು ಸಂಗೀತ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: ಆಯ್ಕೆಮಾಡಿ  |  ಬಾಣಗಳು: ಸರಿಹೊಂದಿಸಿ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press escape again to return to menu"
+msgstr "ಮೆನುಗೆ ಮರಳಲು ಮತ್ತೆ Esc ಒತ್ತಿರಿ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press space bar to return to game"
+msgstr "ಆಟಕ್ಕೆ ಮರಳಲು ಸ್ಪೇಸ್ ಬಾರ್ ಒತ್ತಿರಿ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "ಧ್ವನಿ ಪರಿಣಾಮಗಳ ಪ್ರಮಾಣ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "ಸಂಗೀತದ ಪ್ರಮಾಣ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "ಮಾತಿನ ವೇಗ %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "ಆಟ ವಿರಾಮಗೊಂಡಿದೆ!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "ಆಟ ಮುಂದುವರಿದಿದೆ!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "ಸಮಯ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "ಸೆಕೆಂಡ್"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "ಅಕ್ಷರಗಳು"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "CPM"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "WPM"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "ತಪ್ಪುಗಳು"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "ನಿಖರತೆ"

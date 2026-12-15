@@ -27,14 +27,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Pausat!"
+msgstr "Spelet pausat!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Pausat!"
+msgstr "Spelet fortsätter!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -50,24 +48,23 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Träning"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Lektioner"
+msgstr "Grundlektioner"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
-msgstr ""
+msgstr "Skriv meningar"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Hjälp Tux äta fiskar genom att trycka på bokstäverna på fiskarna"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Försvara städerna från kometer genom att skriva bokstäverna med lasern!"
 
 # "Space Cadet" is level 1 in comet zap
 #: src/menu.c:50
@@ -91,54 +88,51 @@ msgstr "Kommendör"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Måttlig"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Svårt"
+msgstr "Svårast"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Träna bokstäver och meningsskrivning"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Träna grundläggande bokstäver"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Träna på att skriva meningar"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Fler alternativ"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Ställ in språk"
+msgstr "Välj ditt språk"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Lägg till eller ta bort ord"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Välj egna tangenter för punktskriftspunkter"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Projektinformation"
+msgstr "Visa projektinformation"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Avsluta till skrivbordet"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Återgå till huvudmenyn"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -218,38 +212,36 @@ msgstr "Åh nej!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "sek"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
 msgid "Time"
-msgstr ""
+msgstr "Tid"
 
 #: src/practice.c:1636
 msgid "Chars"
-msgstr ""
+msgstr "Tecken"
 
 #: src/practice.c:1640
 msgid "CPM"
-msgstr ""
+msgstr "T/min"
 
 #: src/practice.c:1644
 msgid "WPM"
-msgstr ""
+msgstr "Ord/min"
 
 #: src/practice.c:1648
 msgid "Errors"
-msgstr ""
+msgstr "Fel"
 
 #: src/practice.c:1652
 msgid "Accuracy"
-msgstr ""
+msgstr "Träffsäkerhet"
 
 #: src/practice.c:1786
 msgid "comma"
@@ -295,17 +287,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Huvudmeny"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Fiskkaskad"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Instruktioner"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Kometjakt"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Alternativ"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Ställ in språk"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Redigera ordlistor"
 
-# work in progress stuff
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Ställ in punktskriftstangenter"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Projektinformation"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Avsluta"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Tryck F5 för talstöd"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Tryck F9 för punktskriftsläge"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Talhastighet"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Välj  |  Pilar: Justera"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Ljudeffekternas volym"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Musikvolym"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Talhastighet %s"

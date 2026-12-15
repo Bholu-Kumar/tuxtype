@@ -333,9 +333,10 @@ int Mix_Volume(int channel, int vol);
 #define SDL_RLEACCEL 1
 #endif
 
-#ifndef T4K_Tts_wait
-#define T4K_Tts_wait() SDL_Delay(50)
-#endif
+/* NOTE: T4K_Tts_wait is a real function in t4kcommon (t4k_tts.c) — do NOT
+   #define a stub here; the old #ifndef guard was always true (it checks the
+   macro namespace, not function names) and silently replaced every call
+   with SDL_Delay(50), so speech was never actually awaited. */
 
 /* FIXME get rid of these 'evil' macros */
 #ifndef NEXT_FRAME

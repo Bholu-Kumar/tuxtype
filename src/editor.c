@@ -35,6 +35,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "convert_utf.h"
 #include <ctype.h>
 #include "editor.h"
+#include "typing_input.h"
 
 
 void ChooseListToEdit(void)
@@ -519,6 +520,7 @@ void EditWordList(char* words_file)
   int stop = 0;
   int loc = 0;
   int old_loc = 1;
+  int redraw = 1;
 
   FILE* fp = NULL;
 
@@ -641,6 +643,7 @@ void EditWordList(char* words_file)
 
 
   /* Main event loop for word editor: */
+  TuxInput_BeginSession(T4K_GetWindow(), NULL, false);
   while (!stop) 
   {
     while (SDL_PollEvent(&event)) 
@@ -681,12 +684,47 @@ void EditWordList(char* words_file)
           break;
         }
 
+        case SDL_EVENT_TEXT_INPUT:
+        {
+          wchar_t decoded[64];
+          size_t decoded_len = TuxInput_TranslateInput(event.text.text, decoded, 64);
+
+          for (size_t d = 0; d < decoded_len; d++)
+          {
+            if (listening_for_new_word)
+            {
+              loc = number_of_words - 1;
+              number_of_words++;
+              listening_for_new_word = 0;
+              len = 0;
+            }
+            else
+            {
+              len = ConvertFromUTF8(temp, words_in_list[loc + 1], MAX_WORD_SIZE);
+            }
+            if (len < MAX_WORD_SIZE - 1)
+            {
+              temp[len] = decoded[d];
+              temp[len + 1] = 0;
+              ConvertToUTF8(temp, words_in_list[loc + 1], MAX_WORD_SIZE);
+
+              if (white_words[loc]) SDL_FreeSurface(white_words[loc]);
+              if (yellow_words[loc]) SDL_FreeSurface(yellow_words[loc]);
+              white_words[loc] = BlackOutline(words_in_list[loc + 1],
+                                              DEFAULT_MENU_FONT_SIZE, &white);
+              yellow_words[loc] = BlackOutline(words_in_list[loc + 1],
+                                              DEFAULT_MENU_FONT_SIZE, &yellow);
+              redraw = 1;
+            }
+          }
+          break;
+        }
+
         case SDL_EVENT_KEY_DOWN:
         {
-          i = 1;
-
           if (event.key.key == SDLK_BACKSPACE)
           {
+            redraw = 1;
             len = ConvertFromUTF8(temp, words_in_list[loc+1], MAX_WORD_SIZE); 
             if (len > 1 && number_of_words > 1)
             {                               
@@ -813,108 +851,55 @@ void EditWordList(char* words_file)
             break;
           }
 
-          //FIXME this switch should include above cases, too
-          switch (event.key.key)
-          {
-            case SDLK_RETURN:
-              DEBUGCODE
-              { fprintf(stderr, "number of words: %i", number_of_words); }
-
-              if (number_of_words < MAX_WORD_LISTS)
-                listening_for_new_word = 1;
-              else
-                LOG("Couldn't add new word, this wordlist is full.\n");	
-            case SDLK_CAPSLOCK:
-            case SDLK_RALT:
-            case SDLK_LALT:
-            case SDLK_RSHIFT:
-            case SDLK_LSHIFT:
-            case SDLK_RCTRL:
-            case SDLK_LCTRL:
-              i = 0;
-              break;
-            default:  // ignore any other keys 
-              {}
-          }
-
-          if(i)  //FIXME what is i?
+          if (event.key.key == SDLK_RETURN)
           {
             DEBUGCODE
-            {
-              fprintf(stderr, "loc  = %i\n", loc);
-              fprintf(stderr, "number of words  = %i\n", number_of_words);	
-            }
+            { fprintf(stderr, "number of words: %i", number_of_words); }
 
-            // If it's listening for a new word, from having last 
-            // pressed enter, create a whole new word with a length 
-            // of 0, else get the current length of the highlighted word
-            if (listening_for_new_word)
-            {
-              loc = number_of_words - 1;
-              number_of_words++;
-              listening_for_new_word = 0;
-              len = 0;
-            }
+            if (number_of_words < MAX_WORD_LISTS)
+              listening_for_new_word = 1;
             else
-            {
-              len = ConvertFromUTF8(temp, words_in_list[loc + 1], MAX_WORD_SIZE);
-            }
-            if (len < MAX_WORD_SIZE - 1)
-            {
-              // Add the character to the end of the existing string
-              temp[len] = toupper(event.key.key);
-              temp[len + 1] = 0;
-              ConvertToUTF8(temp, words_in_list[loc + 1], MAX_WORD_SIZE);
-
-              // Copy back to the on-screen list
-              if (white_words[loc]) SDL_FreeSurface(white_words[loc]);
-              if (yellow_words[loc]) SDL_FreeSurface(yellow_words[loc]);
-              white_words[loc] = BlackOutline(words_in_list[loc + 1],
-                                              DEFAULT_MENU_FONT_SIZE, &white);
-              yellow_words[loc] = BlackOutline(words_in_list[loc + 1],
-                                              DEFAULT_MENU_FONT_SIZE, &yellow);
-            }
-            i = 0;
-            break;
+              LOG("Couldn't add new word, this wordlist is full.\n");
           }
+          break;
         }  // end of CASE SDL_EVENT_KEY_DOWN:
       }  // end of 'switch (event.type)'
-
-      /* Redraw screen: */
-      /* FIXME looks like we are redrawing every time through loop whether */
-      /* we need it or not.                                                */
-	
-      if(!stop)
-      {
-        SDL_BlitSurface(CurrentBkgd(), NULL, screen, NULL );
-        start = loc - (loc % 8);
-        for (i = start; i < MIN(start + 8, number_of_words-1); i++)
-        {
-          word_rects[i % 8].x = screen->w / 10;
-          if (i == loc)
-            SDL_BlitSurface(yellow_words[loc], NULL, screen, &word_rects[i % 8]);
-          else
-            SDL_BlitSurface(white_words[i], NULL, screen, &word_rects[i % 8]);
-        }
-
-        for(i = 0; i < 4; i++)
-          SDL_BlitSurface(directions[i], NULL, screen, &directions_Rect[i]);
-
-        SDL_BlitSurface(title, NULL, screen, &titleRect);
-        SDL_BlitSurface(wordlist_name, NULL, screen, &wordlist_name_rect);
-
-        /* --- draw right and left arrow buttons --- */
-        if (start > 0) 
-          SDL_BlitSurface(left, NULL, screen, &leftRect);
-        if (start + 8 < number_of_words-1) 
-          SDL_BlitSurface(right, NULL, screen, &rightRect);
-
-        T4K_PresentScreen();
-      }
-      SDL_Delay(40);  // I assume throttling so we don't eat all CPU
-      old_loc = loc;
     }  // End of 'while (SDL_PollEvent(&event))' loop
+
+    /* Redraw screen only when selection or list content changed: */
+    if (!stop && (redraw || old_loc != loc))
+    {
+      SDL_BlitSurface(CurrentBkgd(), NULL, screen, NULL );
+      start = loc - (loc % 8);
+      for (i = start; i < MIN(start + 8, number_of_words-1); i++)
+      {
+        word_rects[i % 8].x = screen->w / 10;
+        if (i == loc)
+          SDL_BlitSurface(yellow_words[loc], NULL, screen, &word_rects[i % 8]);
+        else
+          SDL_BlitSurface(white_words[i], NULL, screen, &word_rects[i % 8]);
+      }
+
+      for(i = 0; i < 4; i++)
+        SDL_BlitSurface(directions[i], NULL, screen, &directions_Rect[i]);
+
+      SDL_BlitSurface(title, NULL, screen, &titleRect);
+      SDL_BlitSurface(wordlist_name, NULL, screen, &wordlist_name_rect);
+
+      /* --- draw right and left arrow buttons --- */
+      if (start > 0) 
+        SDL_BlitSurface(left, NULL, screen, &leftRect);
+      if (start + 8 < number_of_words-1) 
+        SDL_BlitSurface(right, NULL, screen, &rightRect);
+
+      T4K_PresentScreen();
+      redraw = 0;
+    }
+    old_loc = loc;
+    SDL_Delay(40);
   }  // End of 'while(!stop)' loop
+
+  TuxInput_EndSession();
 
   /* End of main event loop */
 
@@ -985,6 +970,7 @@ int CreateNewWordList(void)
   int save = 0;
   int len = 0; //len = length, 
   int i = 0; //i = checks for keydown
+  int redraw = 1;
   SDL_Surface* OK_button = NULL;
   SDL_Surface* CANCEL_button = NULL;
   SDL_Surface *OK = NULL, *CANCEL = NULL;
@@ -1058,6 +1044,7 @@ int CreateNewWordList(void)
   T4K_PresentScreen();
 
   /*Main Loop*/
+  TuxInput_BeginSession(T4K_GetWindow(), NULL, false);
   while (!stop)
   {
     while (SDL_PollEvent(&event)) 
@@ -1092,10 +1079,26 @@ int CreateNewWordList(void)
           break;
         }
 
+        case SDL_EVENT_TEXT_INPUT:
+        {
+          wchar_t decoded[64];
+          size_t decoded_len = TuxInput_TranslateInput(event.text.text, decoded, 64);
+
+          len = ConvertFromUTF8(temp, wordlist, MAX_WORD_SIZE);
+          for (size_t d = 0; d < decoded_len && len < MAX_WORD_SIZE - 1; d++)
+          {
+            temp[len++] = decoded[d];
+            temp[len] = 0;
+          }
+          len = ConvertToUTF8(temp, wordlist, MAX_WORD_SIZE);
+          if (NewWordlist) SDL_FreeSurface(NewWordlist);
+          NewWordlist = BlackOutline(wordlist, DEFAULT_MENU_FONT_SIZE, &yellow);
+          redraw = 1;
+          break;
+        }
+
         case SDL_EVENT_KEY_DOWN:
         {
-          i = 1; //A Key has been pressed
-
           switch (event.key.key)
           {
             case SDLK_BACKSPACE:
@@ -1108,15 +1111,15 @@ int CreateNewWordList(void)
               {
                 temp[len - 1] = temp[len];
                 len = ConvertToUTF8(temp, wordlist, MAX_WORD_SIZE);
+                if (NewWordlist) SDL_FreeSurface(NewWordlist);
                 NewWordlist = BlackOutline(wordlist, DEFAULT_MENU_FONT_SIZE, &yellow);
+                redraw = 1;
                 DEBUGCODE{ fprintf(stderr, "Word: %s\n", wordlist); }
               }
-              i = 0;
               break;
 
             case SDLK_ESCAPE:
               stop = 1;
-              i = 0;
               break;
 
             case SDLK_RETURN:  //does same thing as pressing OK
@@ -1128,79 +1131,57 @@ int CreateNewWordList(void)
               {
                 LOG("Save the wordlist\n");
                 save = 1;
-                stop = 1;	
+                stop = 1;
               }
-
-              i = 0;
               break;
-            default:  // ignore any other keys 
-              {}
+            default:
+              break;
           }
-
-          //FIXME some of this block looks fishy...
-          if (i) //if it is typing time
-          {
-            DEBUGCODE { fprintf(stderr, "TEMP 1: %s\n", wordlist); }
-
-            len = ConvertFromUTF8(temp, wordlist, MAX_WORD_SIZE);
-            if (len < MAX_WORD_SIZE)
-            {
-              // adds a character to the end of existing string
-              temp[len] = toupper(event.key.key);
-              temp[len + 1] = 0;
-            }
-            len = ConvertToUTF8(temp, wordlist, MAX_WORD_SIZE);
-
-            DEBUGCODE { fprintf(stderr, "TEMP 2: %s\n", wordlist); }
-
-            //Copy back into onscreen
-            NewWordlist = BlackOutline(wordlist, DEFAULT_MENU_FONT_SIZE, &yellow);
-
-            i = 0;
-            break;
-          } // end of if(i)
         }//end of Case SDL_EVENT_KEY_DOWN
       }//end of 'switch (event.type)'
-
-      /* FIXME apparently redrawing every frame, even if not needed: */
-      /*Redraw Screen*/
-      if(!stop)
-      {
-        SDL_BlitSurface(CurrentBkgd(), NULL, screen, NULL );
-
-        Directions_rect.x = screen->w/2 - Direction1->w/2; 
-        Directions_rect.y = screen->h/3;
-        SDL_BlitSurface(Direction1, NULL, screen, &Directions_rect);
-        Directions_rect.x = screen->w/2 - Direction2->w/2; 
-        Directions_rect.y += 30;
-        SDL_BlitSurface(Direction2, NULL, screen, &Directions_rect);
-
-        OK_rect.x = screen->w/4;
-        OK_rect.y = screen->h/3 * 2;
-        SDL_BlitSurface(OK_button, NULL, screen, &OK_rect);
-        OK_rect_text.x = screen->w/4 + (OK_button->w/2) - OK->w/2;
-        OK_rect_text.y =  screen->h/3 * 2 + (OK -> h/2);
-        SDL_BlitSurface(OK, NULL, screen, &OK_rect_text);
-
-        CANCEL_rect.x = screen->w/4 * 2; CANCEL_rect.y = screen->h/3 * 2;
-        SDL_BlitSurface(CANCEL_button, NULL, screen, &CANCEL_rect);
-        CANCEL_rect_text.x = screen->w/4 * 2 + (CANCEL_button->w/2 - CANCEL->w/2);
-        CANCEL_rect_text.y =  screen->h/3 * 2 + (CANCEL->h/2);
-        SDL_BlitSurface(CANCEL, NULL, screen, &CANCEL_rect_text);
-
-        Text.y = screen->h / 2;
-        Text.w = Text.h =  0; 
-        if (len > 0)
-          Text.x = screen->w /2 - NewWordlist->w/2;
-        else
-          Text.x = screen->w /2;
-
-        SDL_BlitSurface(NewWordlist, NULL, screen, &Text);
-
-        T4K_PresentScreen();
-      }
     }  // End of 'while (SDL_PollEvent(&event))' loop
+
+    /*Redraw Screen only when content changes*/
+    if (!stop && redraw)
+    {
+      SDL_BlitSurface(CurrentBkgd(), NULL, screen, NULL );
+
+      Directions_rect.x = screen->w/2 - Direction1->w/2; 
+      Directions_rect.y = screen->h/3;
+      SDL_BlitSurface(Direction1, NULL, screen, &Directions_rect);
+      Directions_rect.x = screen->w/2 - Direction2->w/2; 
+      Directions_rect.y += 30;
+      SDL_BlitSurface(Direction2, NULL, screen, &Directions_rect);
+
+      OK_rect.x = screen->w/4;
+      OK_rect.y = screen->h/3 * 2;
+      SDL_BlitSurface(OK_button, NULL, screen, &OK_rect);
+      OK_rect_text.x = screen->w/4 + (OK_button->w/2) - OK->w/2;
+      OK_rect_text.y =  screen->h/3 * 2 + (OK -> h/2);
+      SDL_BlitSurface(OK, NULL, screen, &OK_rect_text);
+
+      CANCEL_rect.x = screen->w/4 * 2; CANCEL_rect.y = screen->h/3 * 2;
+      SDL_BlitSurface(CANCEL_button, NULL, screen, &CANCEL_rect);
+      CANCEL_rect_text.x = screen->w/4 * 2 + (CANCEL_button->w/2 - CANCEL->w/2);
+      CANCEL_rect_text.y =  screen->h/3 * 2 + (CANCEL->h/2);
+      SDL_BlitSurface(CANCEL, NULL, screen, &CANCEL_rect_text);
+
+      Text.y = screen->h / 2;
+      Text.w = Text.h =  0; 
+      if (len > 0)
+        Text.x = screen->w /2 - NewWordlist->w/2;
+      else
+        Text.x = screen->w /2;
+
+      SDL_BlitSurface(NewWordlist, NULL, screen, &Text);
+
+      T4K_PresentScreen();
+      redraw = 0;
+    }
+    SDL_Delay(40);
   } // End of 'while(!stop)' loop
+
+  TuxInput_EndSession();
 
 
   /* Creating file, if possible */

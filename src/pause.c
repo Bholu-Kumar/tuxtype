@@ -31,6 +31,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "globals.h"
 #include "funcs.h"
 #include "SDL_extras.h"
+#include "typing_input.h"
 
 enum {
 	SEL_SFX = 0,
@@ -76,6 +77,8 @@ int Pause(void)
 	SDL_Event event;
 
 	LOG( "Entering Pause()\n" );
+
+	TuxInput_Suspend();
 
 	pause_load_media();
 	/* --- stop all sounds, play pause noise --- */
@@ -308,6 +311,8 @@ int Pause(void)
 	}
 
 	pause_unload_media();
+
+	TuxInput_Resume(settings.braille != 0);
 
 	LOG( "Leaving Pause()\n" );
 

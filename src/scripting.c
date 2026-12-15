@@ -1585,6 +1585,11 @@ static void run_script(void)
                       break;
                     }
                     default:
+                      if (event.key.scancode == SDL_SCANCODE_P)
+                      {
+                        curPage = curPage->next;
+                        done = 1;
+                      }
                       break;
                   };
                   break;

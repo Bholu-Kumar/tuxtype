@@ -2,7 +2,6 @@
 # This file is put in the public domain.
 # Joey Geralnik <jgeralnik@gmail.com>, 2010.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: tuxtype 1.8.2\n"
@@ -27,14 +26,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "מושהה!"
+msgstr "המשחק מושהה!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "מושהה!"
+msgstr "המשחק חודש!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -50,12 +47,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "תרגול"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "שיעורים"
+msgstr "שיעורים בסיסיים"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -63,11 +59,11 @@ msgstr "הקלדת משפטים"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "עזרו לטוקס לאכול דגים על ידי הקלדת האותיות שעל הדגים"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "הגנו על הערים מפני שביטים על ידי הקלדת האותיות באמצעות הלייזר!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -87,54 +83,51 @@ msgstr "מפקד"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "בינוני"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "קשה"
+msgstr "קשה ביותר"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "תרגול אותיות והקלדת משפטים"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "תרגול אותיות בסיסיות"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "תרגול הקלדת משפטים"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "אפשרויות נוספות"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "הגדרות שפה"
+msgstr "בחירת השפה שלך"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "הוספה או הסרה של מילים"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "בחירת מקשים מותאמים לנקודות ברייל"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "מידע על הפרויקט"
+msgstr "הצגת מידע על הפרויקט"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "יציאה לשולחן העבודה"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "חזרה לתפריט הראשי"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -216,9 +209,7 @@ msgstr "שנייה"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -289,12 +280,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "תפריט ראשי"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "מפל דגים"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "הוראות"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "יירוט שביטים"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "אפשרויות"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "הגדרת שפה"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "עריכת רשימות מילים"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "הגדרת מקשי ברייל"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "פרטי הפרויקט"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "יציאה"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "הקש F5 לתמיכה בדיבור"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "הקש F9 למצב ברייל"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "קצב דיבור"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: בחירה  |  חצים: כוונון"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "עוצמת צלילי רקע"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "עוצמת מוזיקה"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "קצב דיבור %s"

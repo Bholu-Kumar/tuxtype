@@ -71,6 +71,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #ifdef WIN32 
 #undef DATA_PREFIX
 #define DATA_PREFIX "./data"
+#undef VAR_PREFIX
+#define VAR_PREFIX "./data"
+#undef CONF_PREFIX
+#define CONF_PREFIX "./data"
 #endif
 
 #ifdef WIN32

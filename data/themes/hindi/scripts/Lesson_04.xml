@@ -1,0 +1,22 @@
+<script title="Hindi Lesson 4 - Vowels and Sentences (पाठ 4)" bgcolor="#3f4f1f">
+  <page title="Introduction">
+    <text align="center" y="200">पाठ 4: स्वर, मात्रा और वाक्य</text>
+    <text align="center" y="250">शुरू करने के लिए स्पेस (Space) दबाएं!</text>
+    <waitforinput/>
+  </page>
+  <page title="Vowels and Matras" bgcolor="#3f7f3f">
+    <text align="center">स्वर और मात्राओं का अभ्यास</text>
+    <text align="center">अ आ इ ई उ ऊ ए ऐ ओ औ</text>
+    <text align="center">अभ्यास शुरू करने के लिए स्पेस दबाएं</text>
+    <waitforchar/>
+    <prac goal="15">अ आ इ ई उ ऊ ए ऐ ओ औ</prac>
+    <prac>सुबह सूरज देश भारत आकाश जीवन</prac>
+  </page>
+  <page title="Sentence Practice" bgcolor="#b07bc6">
+    <text align="center">पूरे वाक्यों का अभ्यास करें</text>
+    <text align="center">कमल जल पर खिलता है।</text>
+    <text align="center">अभ्यास शुरू करने के लिए स्पेस दबाएं</text>
+    <waitforchar/>
+    <prac>कमल जल पर खिलता है। मेरा देश भारत महान है।</prac>
+  </page>
+</script>

@@ -2,28 +2,11 @@
    braille.h:
 
    Declarations for Braille chord-input support:
-     - braille dictionary map loader
-     - key-combination ordering helper
+     - braille dictionary map loader with language fallback
+     - key-combination ordering and dot-pattern helpers
 
-   Copyright 2013.
+   Copyright 2013, 2026.
    Author: Nalin.x.Linux < Nalin.x.Linux@gmail.com >
-   Project email: <tux4kids-tuxtype-dev@lists.alioth.debian.org>
-   Project website: http://tux4kids.alioth.debian.org
-
-   braille.h is part of Tux Typing, a.k.a "tuxtype".
-
-Tux Typing is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation; either version 3 of the License, or
-(at your option) any later version.
-
-Tux Typing is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 #ifndef BRAILLE_H
@@ -31,13 +14,26 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <wchar.h>
 
+/* Maximum entries in the braille key->value dictionary (matches array size
+ * declared in globals.h / defined in globals.c). */
+#define BRAILLE_MAP_MAX 100
+
 /* Normalise a disordered Braille key-chord to the canonical
  * fdsjkl order before looking it up in the dictionary. */
 void arrange_in_order(wchar_t *disorder);
 
-/* Load a per-language Braille key→character map from
- * <default_data_path>/braille/<language>.
- * Returns 1 on success, 0 if the file cannot be opened. */
-int braille_language_loader(char *language);
+/* Load a per-language Braille key->character map from
+ * <default_data_path>/braille/<language> using UTF-8 decoding.
+ * Returns 1 on success, 0 if the file cannot be opened or has no entries. */
+int braille_language_loader(const char *language);
+
+/* Load the Braille map matching theme_name (or english.txt if use_english),
+ * falling back cleanly across shared scripts (e.g. Devanagari, Latin).
+ * Returns 1 if a map was loaded, 0 if unavailable. */
+int braille_load_theme_map(const char *theme_name, int use_english);
+
+/* Find the braille_key_value_map index for target_ch (-1 if not found).
+ * Also updates *out_pos (0=begin, 1=middle, 2=end) when out_pos is non-NULL. */
+int braille_find_entry(wchar_t target_ch, int use_english, int *out_pos);
 
 #endif /* BRAILLE_H */

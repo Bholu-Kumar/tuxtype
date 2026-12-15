@@ -30,14 +30,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Gepauzeerd!"
+msgstr "Spel gepauzeerd!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Gepauzeerd!"
+msgstr "Spel hervat!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -53,12 +51,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Oefenen"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Lessen"
+msgstr "Basislessen"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -66,11 +63,11 @@ msgstr "Zinnen typen"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Help Tux vissen te eten door de letters op de vissen te typen"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Bescherm de steden tegen kometen door de letters erop met de laser te typen!"
 
 # "Space Cadet" is level 1 in comet zap
 #: src/menu.c:50
@@ -94,54 +91,51 @@ msgstr "Bevelhebber"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Gemiddeld"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Moeilijk"
+msgstr "Allermoeilijkst"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Oefen het alfabet en zinnen typen"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Oefen de basisletters"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Oefen het typen van zinnen"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Extra opties"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Taal instellen"
+msgstr "Kies uw taal"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Woorden toevoegen of verwijderen"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Kies eigen toetsen voor braillepunten"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Projectinfo"
+msgstr "Bekijk de projectinformatie"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Terug naar het bureaublad"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Terug naar het hoofdmenu"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -225,9 +219,7 @@ msgstr "sec"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -298,19 +290,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Hoofdmenu"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Vissenregen"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Instructies"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Kometen vangen"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Opties"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Taal instellen"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Woordenlijsten bewerken"
 
-# work in progress stuff
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Braille-toetsen instellen"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Projectinformatie"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Afsluiten"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Druk op F5 voor spraakondersteuning"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Druk op F9 voor Braille-modus"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Spreeksnelheid"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Kiezen  |  Pijltjes: Aanpassen"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Volume geluidseffecten"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Muziekvolume"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Spreeksnelheid %s"

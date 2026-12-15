@@ -169,6 +169,7 @@ int handle_activity(int act, int param)
 			LoadLang();
 			LoadKeyboard();
 			InvalidateTitleScreen();
+			RenderTitleScreen();
 			T4K_PrerenderAll();
 			SaveSettings();
 			//load_media();
@@ -345,9 +346,13 @@ static int chooseWordlist(void)
   
   
   /* Adding global custom wordlists ------------------------------------ */
- 
+  /* Skip if var_data_path is the same as default_data_path to avoid    */
+  /* re-scanning the bundled English word lists as "custom" lists when  */
+  /* VAR_PREFIX falls back to DATA_PREFIX (e.g. on Windows).            */
+
   sprintf(wordPath,"%s/words", settings.var_data_path);
-  if (!CheckFile(wordPath))
+  if (strncmp(settings.var_data_path, settings.default_data_path, FNLEN) == 0
+   || !CheckFile(wordPath))
   {
     //DEBUGMSG { fprintf(stderr, "chooseWordList() -  path \"%s\" not found\n", wordPath); }
   }

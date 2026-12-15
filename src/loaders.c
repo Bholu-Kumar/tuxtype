@@ -31,11 +31,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "funcs.h"
 #include "SDL_extras.h"
 #include "mysetenv.h"
+#include "braille.h"
 
 static SDL_Surface* win_bkgd = NULL;
 static SDL_Surface* fullscr_bkgd = NULL;
-
-int braille_language_loader(const char* file_name);
 
 /* Local function prototypes: */
 #ifdef max
@@ -152,14 +151,8 @@ void LoadLang(void)
   /* Loading braille Map */
   if (settings.braille)
   {
-    char file_name[100];
-    if (settings.use_english)
-      sprintf(file_name, "english.txt");
-    else
-      sprintf(file_name, "%s.txt", settings.theme_name);
-
     /* If map not found then disable braille mode */
-    if (braille_language_loader(file_name) == 0)
+    if (braille_load_theme_map(settings.theme_name, settings.use_english) == 0)
     {
       T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND,
         gettext("Braille mode is not available for this language. Braille disabled!"));

@@ -33,8 +33,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "funcs.h"
 #include "SDL_extras.h"
 #include "laser.h"
-
-void arrange_in_order(wchar_t* str);
+#include "typing_input.h"
+#include "braille.h"
 
 /* tts_letter_token: appends the TTS-friendly token for one letter to dest.
  * - For 'a'/'A': uses eSpeak phoneme notation [[eI]] so the letter name "ay"
@@ -127,7 +127,7 @@ int PlayLaserGame(int diff_level)
 	wchar_t pressed_letters[1000];
 	int braille_iter;
 
-	Uint16 key_unicode;
+	wchar_t key_unicode;
 
 	SDL_Event event;
 	Uint32 last_time = 0;
@@ -202,14 +202,15 @@ int PlayLaserGame(int diff_level)
 
 
 	 //Call announcer function in thread which annonces the word to type 
-	if(settings.tts) {
-		tts_announcer_switch = 1;
+	tts_announcer_switch = 1;
+	if (!tts_announcer_thread)
 		tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", NULL);
-	}
 	
 	//Inetialising braille variables
 	braille_iter = 0;
     pressed_letters[braille_iter] = L'\0';
+
+	TuxInput_BeginSession(T4K_GetWindow(), NULL, settings.braille != 0);
 
 	do {
 
@@ -228,75 +229,101 @@ int PlayLaserGame(int diff_level)
 				exit(0);
 	      
 			}
+			else if (event.type == SDL_EVENT_TEXT_INPUT)
+			{
+				if (!settings.braille && level_start_wait == 0)
+				{
+					wchar_t decoded[64];
+					size_t decoded_len = TuxInput_TranslateInput(event.text.text, decoded, 64);
+					for (size_t d = 0; d < decoded_len && ans_num < NUM_ANS; d++)
+					{
+						key_unicode = TuxInput_FoldCase(decoded[d]);
+						ans[ans_num++] = key_unicode;
+					}
+				}
+			}
 			else if (event.type == SDL_EVENT_KEY_DOWN)
 			{
-
+				bool handled_control = false;
 				key = event.key.key;
 				if (key == SDLK_F10) 
                                 {
 				  SwitchScreenMode();
                                   calc_city_pos();
                                   recalc_comet_pos();
+				  handled_control = true;
                                 }
 				if (key == SDLK_F11)
+				{
 					SDL_SaveBMP( screen, "laser.bmp");
+					handled_control = true;
+				}
+				if (key == SDLK_F5)
+				{
+					ToggleTTS();
+					handled_control = true;
+				}
+				if (key == SDLK_F9)
+				{
+					ToggleBraille();
+					TuxInput_SetBrailleMode(settings.braille != 0);
+					braille_iter = 0;
+					pressed_letters[0] = L'\0';
+					handled_control = true;
+				}
 
 				if (key == SDLK_RALT)
+				{
 					braille_letter_pos = !braille_letter_pos;
+					handled_control = true;
+				}
 
 				if (key == SDLK_ESCAPE)
+				{
 					paused = 1;
+					handled_control = true;
+				}
 				/* Score */
 				if(key == SDLK_F1)
+				{
 					tts_announcer_switch = 2;
+					handled_control = true;
+				}
 				
 				/* iglu alive */
 				if(key == SDLK_F2)
+				{
 					tts_announcer_switch = 3;
+					handled_control = true;
+				}
 				
 				/* Wave number */
 				if(key == SDLK_F3)
+				{
 					tts_announcer_switch = 4;
-
-				/* --- eat other keys until level wait has passed --- */ 
-				if (level_start_wait > 0) 
-					key = SDLK_UNKNOWN;
-				
-				key_unicode = event.key.key;
-				//key_unicode = event.key.keysym.unicode & 0xff;
-
-				DEBUGCODE
-				{
-				  fprintf(stderr, "key_unicode = %d\n", key_unicode);
+					handled_control = true;
 				}
 
-				/* For now, tuxtype is case-insensitive for input, */
-                                /* with only uppercase for answers:                */
-                                if (key_unicode >= 97 && key_unicode <= 122)
-                                  key_unicode -= 32;  //convert lowercase to uppercase
-                                if (key_unicode >= 224 && key_unicode <= 255)
-                                  key_unicode -= 32; //same for non-US chars
-                                if ((key_unicode >= 256) && (key_unicode <= 382))  // Fix for other letters, such as the hungarian letter O with double acute
-                                    key_unicode -= 1;
-
-				LOG ("After checking for lower case:\n");
-				DEBUGCODE
+				/* Store each keys till a key released (Braille mode only) */
+				if (!handled_control && settings.braille && level_start_wait == 0 &&
+				    !event.key.repeat && !TuxInput_IsModifierKey(key))
 				{
-				  fprintf(stderr,
-                                   "key_unicode = %d\n", key_unicode);
-				}
-				
-				/* Store each keys till a key released */
-				if(settings.braille)
-				{
-				   pressed_letters[braille_iter] = event.key.key;
-                   braille_iter++;
-                   pressed_letters[braille_iter] = L'\0';   
-				}
-				else
-				{
-					/* Now update with case-folded value: */
-					ans[ans_num++] = key_unicode;
+				   wchar_t dot = (wchar_t)(event.key.key & 0xFFFF);
+				   int dup = 0;
+				   int k_idx;
+				   for (k_idx = 0; k_idx < braille_iter; k_idx++)
+				   {
+					   if (pressed_letters[k_idx] == dot)
+					   {
+						   dup = 1;
+						   break;
+					   }
+				   }
+				   if (!dup && braille_iter < 63)
+				   {
+					   pressed_letters[braille_iter++] = dot;
+					   pressed_letters[braille_iter] = L'\0';
+				   }
 				}
 			}
 			else if (event.type == SDL_EVENT_KEY_UP)
@@ -304,27 +331,42 @@ int PlayLaserGame(int diff_level)
 				/* ----- SDL_EVENT_KEY_UP is Only for Braille Mode -------------*/
 				if(settings.braille)
 				{
+					/* Sync expected position from the lowest shootable comet before resolving chord */
+					int lowest_comet = -1;
+					int max_y = -1;
+					int ci;
+					for (ci = 0; ci < MAX_COMETS; ci++)
+					{
+						if (comets[ci].alive && comets[ci].shootable && comets[ci].expl == 0 && comets[ci].y > max_y)
+						{
+							max_y = comets[ci].y;
+							lowest_comet = ci;
+						}
+					}
+					if (lowest_comet != -1)
+						braille_find_entry(comets[lowest_comet].ch, settings.use_english, &braille_letter_pos);
+					else
+						braille_letter_pos = 0;
+
 					arrange_in_order(pressed_letters);
 				    if (wcscmp(pressed_letters,L"") != 0)
 				    {
-					   for(i=0;i<100;i++)
+					   for(i=0;i<BRAILLE_MAP_MAX;i++)
 					   {
+						   if (braille_key_value_map[i].key[0] == L'\0')
+							   break;
 						   if (wcscmp(pressed_letters,braille_key_value_map[i].key) == 0)
 						   {
-							   if (settings.use_english)
+							   if (ans_num < NUM_ANS)
 							   {
-								   /* English have no such rules */
-							   	   ans[ans_num++] = toupper(braille_key_value_map[i].value_begin[0]);
-							   }
-							   else
-							   {
-							   		if (braille_letter_pos == 0)
-								   	   ans[ans_num++] = braille_key_value_map[i].value_begin[0];
-								    else if (braille_letter_pos == 1)
+								   if (braille_letter_pos == 0)
+									   ans[ans_num++] = braille_key_value_map[i].value_begin[0];
+								   else if (braille_letter_pos == 1)
 									   ans[ans_num++] = braille_key_value_map[i].value_middle[0];
-								    else
+								   else
 									   ans[ans_num++] = braille_key_value_map[i].value_end[0];
-							   }			   
+							   }
+							   break;
 						   }
 					   }	   
 				   }
@@ -337,16 +379,17 @@ int PlayLaserGame(int diff_level)
 		}
       
       
-		/* Handle answer: */
+		/* Handle answer in FIFO order so multi-codepoint inputs match in sequence: */
 
-		for (;ans_num>0;ans_num--) {
+		for (int ans_idx = 0; ans_idx < ans_num; ans_idx++) {
+			wchar_t target_ch = ans[ans_idx];
 
 			/*  Pick the lowest shootable comet which has the right answer: */
 	
 			lowest_y = 0;
 			lowest = -1;
 			
-			/* Only Shoot the lowest letter if tts is enabled. */
+			/* Only Shoot the lowest letter if tts or braille is enabled. */
 			if (settings.tts || settings.braille)
 			{
 				for (i = 0; i < MAX_COMETS; i++)
@@ -359,8 +402,10 @@ int PlayLaserGame(int diff_level)
 						lowest_y = comets[i].y;
 					}
 			
-					//Only Shoot the lowest letter.	
-					if (comets[lowest].ch != ans[ans_num -1 ])
+					/* Only Shoot the lowest letter (check bounds first). */
+					if (lowest == -1 ||
+					    (comets[lowest].ch != target_ch &&
+					     TuxInput_FoldCase(comets[lowest].ch) != TuxInput_FoldCase(target_ch)))
 						lowest = -1;
 			}
 			else
@@ -369,7 +414,8 @@ int PlayLaserGame(int diff_level)
 					if (comets[i].alive
 					&& comets[i].shootable 
 					&& comets[i].expl == 0
-					&& comets[i].ch == ans[ans_num -1 ] 
+					&& (comets[i].ch == target_ch ||
+					    TuxInput_FoldCase(comets[i].ch) == TuxInput_FoldCase(target_ch))
 					&& comets[i].y > lowest_y)
 					{
 						lowest = i;
@@ -385,14 +431,11 @@ int PlayLaserGame(int diff_level)
 				braille_letter_pos = 0;
 			else
 			{
-				if (comets[lowest].pos == wcslen(comets[lowest].word)-2)
-					braille_letter_pos = 2; //Next is end letter
-				else if (comets[lowest].pos == wcslen(comets[lowest].word)-1)
-					braille_letter_pos = 0; //Word finished 
+				int wlen = (int)wcslen(comets[lowest].word);
+				if (comets[lowest].pos + 1 < wlen)
+					braille_find_entry(comets[lowest].word[comets[lowest].pos + 1], settings.use_english, &braille_letter_pos);
 				else
-					braille_letter_pos = 1; //Next letter is at middle
-					
-				fprintf(stderr,"%S",comets[lowest].word);
+					braille_letter_pos = 0;
 			}
 				
 	
@@ -458,6 +501,7 @@ int PlayLaserGame(int diff_level)
 				laser_add_score( -25 * wave);
 			}
 		}
+		ans_num = 0;
 
       
 		/* Handle start-wait countdown: */
@@ -580,7 +624,12 @@ int PlayLaserGame(int diff_level)
 				}
 			} else {
 				if (num_comets_alive == 0) {
-					T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("Score %d"),score);
+					{
+						char score_msg[96];
+						snprintf(score_msg, sizeof(score_msg),
+							 gettext("Score %d"), score);
+						T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",score_msg);
+					}
 					/* Time for the next wave! */
 
 					/* FIXME: End of level stuff goes here */
@@ -633,9 +682,13 @@ int PlayLaserGame(int diff_level)
                 if ((num_cities_alive==0) && (gameover == 0))
                 {
                     gameover = GAMEOVER_COUNTER_START;
-                    if(settings.tts)
-						stop_tts_announcer();
-					T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"),score);
+                    stop_tts_announcer();
+					{
+						char go_msg[192];
+						snprintf(go_msg, sizeof(go_msg),
+							 gettext("yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"), score);
+						T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",go_msg);
+					}
 					
 				}
       
@@ -777,17 +830,16 @@ int PlayLaserGame(int diff_level)
 		/* If we're in "PAUSE" mode, pause! */
 
 		if (paused) {
-			if(settings.tts)
-				stop_tts_announcer();
-			T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("Game Paused!"));
+			stop_tts_announcer();
+			T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",gettext("Game Paused!"));
 			quit = Pause();
 			if(quit == 0){
-					T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("Pause Released!"));
+					T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",gettext("Pause Released!"));
 					//Call announcer function in thread which annonces the word to type
-					if(settings.tts) {
-						tts_announcer_switch = 1;
+					stop_tts_announcer();
+					tts_announcer_switch = 1;
+					if (!tts_announcer_thread)
 						tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", NULL);
-					}
 			}							
 			paused = 0;
 		}
@@ -810,6 +862,8 @@ int PlayLaserGame(int diff_level)
 			SDL_Delay(last_time + FPS - now_time);
 	}
 	while (!done && !quit);
+
+  TuxInput_EndSession();
 
   
   /* Free backgrounds: */
@@ -1298,20 +1352,23 @@ static void stop_tts_announcer()
 }
 
 
-/* This function will announce the bottum most word and 
+/* This function will announce the bottum most word and
  * it's remaining letters */
 static int tts_announcer(void *unused)
 {
 	int lowest,lowest_y,i,iter;
 	wchar_t buffer[3000];
-#if 1 // FIX: Track last spoken word to prevent TTS stutter
-	static wchar_t last_spoken[3000] = {0};
-#endif
 	int pitch_and_rate;
 	while(1)
 	{
 		if(tts_announcer_switch == 0)
 			goto end;
+		else if (!settings.tts)
+		{
+			tts_announcer_switch = 1;
+			SDL_Delay(100);
+			continue;
+		}
 		else if(tts_announcer_switch == 2)
 		{
 			T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"Score %d!",score);
@@ -1352,7 +1409,10 @@ static int tts_announcer(void *unused)
 		}
 		//Skipping if no letter found in screen
 		if (lowest == -1)
+		{
+			SDL_Delay(100);
 			continue;
+		}
 		
 		buffer[0] = L'\0';
 		//Adding the word to buffer
@@ -1375,17 +1435,9 @@ static int tts_announcer(void *unused)
 		if (pitch_and_rate < 30)
 			pitch_and_rate = 30;
 		if (pitch_and_rate > 60)
-			pitch_and_rate = 60;	
-#if 1 // FIX: Prevent stutter by only speaking when text changes
-		if (wcscmp(buffer, last_spoken) != 0)
-		{
-			T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",buffer);
-			wcscpy(last_spoken, buffer);
-		}
-#else
+			pitch_and_rate = 60;
 		T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",buffer);
-#endif
-		
+
 		//Wait to finish saying the previus word
 		SDL_Delay(100);
 		fprintf(stderr,"\nPos = %d",braille_letter_pos);

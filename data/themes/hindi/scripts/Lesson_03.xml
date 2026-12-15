@@ -1,0 +1,23 @@
+<script title="Hindi Lesson 3 - Bottom Row (पाठ 3)" bgcolor="#3f4f1f">
+  <page title="Introduction">
+    <text align="center" y="200">पाठ 3: निचली पंक्ति (Bottom Row)</text>
+    <text align="center" y="250">शुरू करने के लिए स्पेस (Space) दबाएं!</text>
+    <waitforinput/>
+  </page>
+  <page title="Bottom Row Keys" bgcolor="#3f7f3f">
+    <img src="/keyboard/keyboard-us.png" x="30" y="200"/>
+    <text align="center">आज हम इन अक्षरों का अभ्यास करेंगे</text>
+    <text align="center">ं म न व ल स य</text>
+    <text align="center">अभ्यास शुरू करने के लिए स्पेस दबाएं</text>
+    <waitforchar/>
+    <prac goal="15">ंमनवलसय मनवलस मनवलस मसल कलम नल वन</prac>
+    <prac>कमल नमन सरस सलम लय मन वचन</prac>
+  </page>
+  <page title="Word Practice" bgcolor="#b07bc6">
+    <text align="center">तीनों पंक्तियों से बने शब्दों का अभ्यास करें</text>
+    <text align="center">कमल जल महल समय पवन नगर नहर सरल</text>
+    <text align="center">अभ्यास शुरू करने के लिए स्पेस दबाएं</text>
+    <waitforchar/>
+    <prac>कमल जल महल समय पवन नगर नहर सरल रमन</prac>
+  </page>
+</script>

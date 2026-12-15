@@ -3,15 +3,13 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # Mobin M <mobinmohan@gmail.com>, 2008
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Tux Typing 1.5.16\n"
 "Report-Msgid-Bugs-To: tux4kids-tuxtype-dev@lists.alioth.debian.org\n"
 "POT-Creation-Date: 2026-07-23 16:17+0530\n"
 "PO-Revision-Date: 2007-09-25 09:50-0000\n"
-"Last-Translator: Ousmane Faty Ndongo et Dominique Rochefort <alfanet@anafa."
-"org>\n"
+"Last-Translator: Ousmane Faty Ndongo et Dominique Rochefort <alfanet@anafa.org>\n"
 "Language-Team: \n"
 "Language: wo\n"
 "MIME-Version: 1.0\n"
@@ -29,14 +27,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Tekkeeral!"
+msgstr "Po mi taxaw na!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Tekkeeral!"
+msgstr "Po mi tambali na!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -52,24 +48,23 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Tàggat"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Njàng"
+msgstr "Njàng mu njëkk"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
-msgstr ""
+msgstr "Bind Kàddu"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Dimbali Tux mu lekk jën yi ci bësal araf yi ci seen kaw"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Aar dëkk yi ci biddiiw yi ci bind seen araf ak laser!"
 
 # "Space Cadet" is level 1 in comet zap
 #: src/menu.c:50
@@ -93,55 +88,52 @@ msgstr "Kelifa"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Diggu"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Dëgër"
+msgstr "Gën a jafe"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Tàggat sa bopp ci araf ak kàddu"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Tàggat ci araf yi njëkk"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Tàggat ci bind kàddu"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Yeneen tànneef"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Regle lammiñ wi"
+msgstr "Tànn sa làkk"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Yokk walla dindi baat"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Tànn say butoŋ ngir tomb yi Braille"
 
 #
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Ci mbirum porose bi"
+msgstr "Xool xibaaru sémb bi"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Génn jëm ci biro bi"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Dellu ci menu bi jiitu"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -221,38 +213,36 @@ msgstr "Déedéet!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "saa"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
 msgid "Time"
-msgstr ""
+msgstr "Waxtu"
 
 #: src/practice.c:1636
 msgid "Chars"
-msgstr ""
+msgstr "Araf yi"
 
 #: src/practice.c:1640
 msgid "CPM"
-msgstr ""
+msgstr "CPM"
 
 #: src/practice.c:1644
 msgid "WPM"
-msgstr ""
+msgstr "WPM"
 
 #: src/practice.c:1648
 msgid "Errors"
-msgstr ""
+msgstr "Njumte"
 
 #: src/practice.c:1652
 msgid "Accuracy"
-msgstr ""
+msgstr "Jubbi"
 
 #: src/practice.c:1786
 msgid "comma"
@@ -298,19 +288,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Menu Bi Jiitu"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Tawu Jën"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Ndigal yi"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Dàq Biddiiw Yi"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Tànneef"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Tànn Làkk"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Soppi Limu Baat Yi"
 
-# work in progress stuff
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Tànn Butoŋ Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Xibaaru Sémb Bi"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Génn"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Bësal F5 ngir ndimbali baat"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Bësal F9 ngir anam Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Gaawu wax ji"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Tànn  |  Fett yi: Jëmale"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Kàdduy coow"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Kàdduy xalam"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Gaawu wax ji %s"

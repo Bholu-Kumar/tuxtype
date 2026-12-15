@@ -524,6 +524,7 @@ int SetupPaths(const char* theme_dir)
       /* a special font to a theme that uses the default, but lacks */
       /* an explicit statement to use the default(                  */
       strncpy(settings.theme_font_name, DEFAULT_FONT_NAME, FNLEN);
+      strncpy(settings.theme_locale_name, DEFAULT_LOCALE, FNLEN);
       
       /* Load fontname or any other theme-specific settings: */
       sprintf(theme_settings_path, "%s/settings.txt", full_theme_path);

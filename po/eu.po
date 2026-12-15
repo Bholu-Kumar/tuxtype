@@ -3,7 +3,6 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # Mobin M <mobinmohan@gmail.com>, 2008
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Tux Typing 1.5.16\n"
@@ -28,14 +27,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Geldirik!"
+msgstr "Jokoa geldirik!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Geldirik!"
+msgstr "Jokoa berrabiarazi da!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -51,24 +48,23 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Entrenamendua"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Ikasgaiak"
+msgstr "Oinarrizko Ikasgaiak"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
-msgstr ""
+msgstr "Esaldiak Idatzi"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Lagundu Tuxi arrainak jaten, arrainetako letrak sakatuz"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Babestu hiriak kometetatik laser bidez haien letrak idatziz!"
 
 # "Space Cadet" is level 1 in comet zap
 #: src/menu.c:50
@@ -92,53 +88,51 @@ msgstr "Komandantea"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Ertaina"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Gaitza"
+msgstr "Zailena"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Alfabetoa eta esaldiak idazten trebatu"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Oinarrizko letrak ikasi"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Esaldiak idazten praktikatu"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Aukera gehigarriak"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Konfiguratu hizkuntza"
+msgstr "Zure hizkuntza ezarri"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Hitzak gehitu edo kendu"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Aukeratu zure teklak Braille puntuetarako"
 
 #: src/menu.c:63
 msgid "See the project info"
-msgstr ""
+msgstr "Proiektuaren informazioa ikusi"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Mahaigainera irten"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Menu nagusira itzuli"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -218,38 +212,36 @@ msgstr "Oi ez!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "seg"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
 msgid "Time"
-msgstr ""
+msgstr "Denbora"
 
 #: src/practice.c:1636
 msgid "Chars"
-msgstr ""
+msgstr "Karaktereak"
 
 #: src/practice.c:1640
 msgid "CPM"
-msgstr ""
+msgstr "Kar/min"
 
 #: src/practice.c:1644
 msgid "WPM"
-msgstr ""
+msgstr "Hitz/min"
 
 #: src/practice.c:1648
 msgid "Errors"
-msgstr ""
+msgstr "Akatsak"
 
 #: src/practice.c:1652
 msgid "Accuracy"
-msgstr ""
+msgstr "Zehaztasuna"
 
 #: src/practice.c:1786
 msgid "comma"
@@ -295,19 +287,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Menu Nagusia"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Arrain-jauzia"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Argibideak"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Kometa Ehiza"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Aukerak"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Hizkuntza Aukeratu"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Hitz-zerrendak Editatu"
 
-# work in progress stuff
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Braille Teklak Konfiguratu"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Proiektuaren Informazioa"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Irten"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Sakatu F5 ahots-laguntzarako"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Sakatu F9 Braille modurako"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Ahotsaren abiadura"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Aukeratu  |  Geziak: Doitu"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Soinu-efektuen bolumena"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Musikaren bolumena"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Ahotsaren abiadura %s"

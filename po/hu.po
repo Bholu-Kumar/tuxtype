@@ -28,14 +28,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Szünet!"
+msgstr "Játék szüneteltetve!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Szünet!"
+msgstr "Játék folytatva!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -51,12 +49,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Gyakorlás"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Leckék"
+msgstr "Alapleckék"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -64,11 +61,11 @@ msgstr "Kifejezés begépelés"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Segíts Tuxnak megenni a halakat a rajtuk lévő betűk lenyomásával"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Védd meg a városokat az üstökösöktől a betűk lézeres begépelésével!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -88,54 +85,51 @@ msgstr "Parancsnok"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Közepes"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Nehéz"
+msgstr "Legnehezebb"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Gyakorold az ábécét és a mondatírást"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Gyakorold az alapvető betűket"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Gyakorold a mondatok gépelését"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "További beállítások"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Nyelv beállítása"
+msgstr "Állítsd be a nyelvedet"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Szavak hozzáadása vagy törlése"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Válassz saját billentyűket a Braille-pontokhoz"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Projektinformáció"
+msgstr "Projektinformációk megtekintése"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Kilépés az asztalra"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Vissza a főmenübe"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -217,9 +211,7 @@ msgstr "s"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -290,12 +282,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Főmenü"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Halzuhatag"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Útmutató"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Üstökösvadász"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Beállítások"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Nyelv beállítása"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Szólisták szerkesztése"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Braille-billentyűk beállítása"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Projektinformáció"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Kilépés"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Nyomj F5-öt a beszédtámogatáshoz"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Nyomj F9-et a Braille-módhoz"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Beszédsebesség"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Kiválasztás  |  Nyilak: Módosítás"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Hangeffektek hangereje"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Zene hangereje"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Beszédsebesség %s"

@@ -1,0 +1,23 @@
+<script title="Hindi Lesson 2 - Top Row (पाठ 2)" bgcolor="#3f4f1f">
+  <page title="Introduction">
+    <text align="center" y="200">पाठ 2: ऊपरी पंक्ति (Top Row)</text>
+    <text align="center" y="250">शुरू करने के लिए स्पेस (Space) दबाएं!</text>
+    <waitforinput/>
+  </page>
+  <page title="Top Row Keys" bgcolor="#3f7f3f">
+    <img src="/keyboard/keyboard-us.png" x="30" y="200"/>
+    <text align="center">आज हम इन अक्षरों का अभ्यास करेंगे</text>
+    <text align="center">ौ ै ा ी ू ब ह ग द ज ड</text>
+    <text align="center">अभ्यास शुरू करने के लिए स्पेस दबाएं</text>
+    <waitforchar/>
+    <prac goal="15">ौैाीूब हगदजड हगदजड हगदजड</prac>
+    <prac>जग दर हर बद कर गर जड दग</prac>
+  </page>
+  <page title="Combined Practice" bgcolor="#b07bc6">
+    <text align="center">दोनों पंक्तियों के शब्दों का अभ्यास करें</text>
+    <text align="center">बात हाजिर दादा राज कार गीता जीत</text>
+    <text align="center">अभ्यास शुरू करने के लिए स्पेस दबाएं</text>
+    <waitforchar/>
+    <prac>बात हाजिर दादा राज कार गीता जीत हरित</prac>
+  </page>
+</script>

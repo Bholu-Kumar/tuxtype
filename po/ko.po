@@ -28,14 +28,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "일시 정지!"
+msgstr "일시 정지됨!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "일시 정지!"
+msgstr "일시 정지 해제!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -51,12 +49,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "연습"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "배우기"
+msgstr "기초 수업"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -64,11 +61,11 @@ msgstr "문장 타이핑하기"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "물고기에 적힌 글자를 눌러 턱스가 물고기를 먹게 도와주세요"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "혜성의 글자를 입력해 레이저로 도시를 지키세요!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -88,54 +85,51 @@ msgstr "사령관"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "보통"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "어려움"
+msgstr "가장 어려움"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "글자와 문장 타자를 연습합니다"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "기초 글자를 연습합니다"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "문장 입력을 연습합니다"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "추가 옵션"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "언어 설정"
+msgstr "언어를 설정합니다"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "단어를 추가하거나 삭제합니다"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "점자 점에 사용할 키를 직접 선택합니다"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "프로젝트 소개"
+msgstr "프로젝트 정보를 봅니다"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "바탕화면으로 나갑니다"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "주 메뉴로 돌아가기"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -217,9 +211,7 @@ msgstr "초"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -290,12 +282,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "주 메뉴"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "물고기 폭포"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "도움말"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "혜성 막기"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "설정"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "언어 설정"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "단어 목록 편집"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "점자 키 설정"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "프로젝트 정보"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "끝내기"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "음성 지원을 켜려면 F5를 누르세요"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "점자 모드를 켜려면 F9를 누르세요"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "말하기 속도"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: 선택  |  화살표: 조절"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "효과음 크기"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "배경음악 크기"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "말하기 속도 %s"

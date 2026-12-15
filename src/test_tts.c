@@ -6,7 +6,9 @@
 #include "globals.h"
 
 int main(int argc, char* argv[]) {
-    if (SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO) < 0) {
+    (void)argc;
+    (void)argv;
+    if (!SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO)) {
         printf("SDL_Init failed: %s\n", SDL_GetError());
         return 1;
     }

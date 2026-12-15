@@ -3,7 +3,6 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # Mobin M <mobinmohan@gmail.com>, 2008
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Tux Typing 1.5.16\n"
@@ -28,14 +27,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "In pausa"
+msgstr "Gioco in pausa!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "In pausa"
+msgstr "Gioco ripreso!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -54,7 +51,6 @@ msgid "Training"
 msgstr "Addestramento"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
 msgstr "Lezioni Base"
 
@@ -95,9 +91,8 @@ msgid "Moderate"
 msgstr "Moderato"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Più Difficile"
+msgstr "Molto difficile"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
@@ -116,7 +111,6 @@ msgid "Additional options"
 msgstr "Opzioni aggiuntive"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
 msgstr "Imposta la tua lingua"
 
@@ -218,38 +212,36 @@ msgstr "Oh No! Prova di nuovo..."
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "sec"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
 msgid "Time"
-msgstr ""
+msgstr "Tempo"
 
 #: src/practice.c:1636
 msgid "Chars"
-msgstr ""
+msgstr "Caratteri"
 
 #: src/practice.c:1640
 msgid "CPM"
-msgstr ""
+msgstr "CPM"
 
 #: src/practice.c:1644
 msgid "WPM"
-msgstr ""
+msgstr "PPM"
 
 #: src/practice.c:1648
 msgid "Errors"
-msgstr ""
+msgstr "Errori"
 
 #: src/practice.c:1652
 msgid "Accuracy"
-msgstr ""
+msgstr "Precisione"
 
 #: src/practice.c:1786
 msgid "comma"
@@ -295,19 +287,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Menu Principale"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Cascata di Pesci"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Istruzioni"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Distruggi Comete"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Opzioni"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Imposta Lingua"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Modifica Liste di Parole"
 
-# work in progress stuff
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Configura Tasti Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Info sul Progetto"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Esci"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Premi F5 per la sintesi vocale"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Premi F9 per la modalità Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Velocità voce"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Seleziona  |  Frecce: Regola"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Volume effetti sonori"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Volume musica"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Velocità voce %s"

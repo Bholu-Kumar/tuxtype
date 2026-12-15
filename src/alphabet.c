@@ -31,6 +31,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "globals.h"
 #include "funcs.h"
 #include "SDL_extras.h"
+#include "typing_input.h"
 
 
 
@@ -98,6 +99,7 @@ int LoadKeyboard(void)
   int found = 0;
 
   clear_keyboard();
+  TuxInput_SetBuiltinKeymap(false, false, false, NULL);
 
   /* First look for keyboard.lst in theme path, if desired: */
   if (!settings.use_english)
@@ -153,8 +155,13 @@ int LoadKeyboard(void)
       if (fscanf_result != 1 || str[0] == '\0')
         continue;
 
+      TuxInput_StripTrailingCRLF(str);
+      while (strlen(str) > 3 && str[strlen(str) - 1] == ' ' && str[strlen(str) - 2] != '|')
+        str[strlen(str) - 1] = '\0';
+
       /* Convert to wcs from UTF-8, if needed; */
       ConvertFromUTF8(wide_str, str, 255);
+      TuxInput_StripTrailingCRLF_w(wide_str);
 
       /* Line must have 3 chars (if more, rest are ignored) */
       /* Format is: FINGER|Char  e.g   "3|d"                */
@@ -184,7 +191,7 @@ int LoadKeyboard(void)
 
         if (wcslen(wide_str) < 5)
         {
-          if(!settings.use_english)
+          if (!settings.use_english && wide_str[2] != L' ')
           {
             map_keys(-1, &keyboard_list[k]);
             keyboard_list[k].latin_char=-1;
@@ -225,9 +232,47 @@ int LoadKeyboard(void)
     } while (!feof(f));
 
     fclose(f);
+    TuxInput_SetBuiltinKeymap(
+        !settings.use_english,
+        ThemeUsesBuiltinKeymap() != 0,
+        (!settings.use_english && strcmp(settings.theme_name, "greek") == 0),
+        GetThemeMappedChar);
     LOG("Leaving LoadKeyboard()\n");
     return 1;
   }
+}
+
+bool GetThemeMappedChar(char latin_char, wchar_t* out_unicode)
+{
+  int i;
+  for (i = 0; i < MAX_UNICODES && keyboard_list[i].unicode_value != 0; i++)
+  {
+    if (keyboard_list[i].latin_char == latin_char)
+    {
+      if (out_unicode)
+        *out_unicode = keyboard_list[i].unicode_value;
+      return true;
+    }
+  }
+  return false;
+}
+
+int ThemeUsesBuiltinKeymap(void)
+{
+  int i;
+  if (settings.use_english)
+    return 0;
+
+  for (i = 0; i < MAX_UNICODES && keyboard_list[i].unicode_value != 0; i++)
+  {
+    char l = keyboard_list[i].latin_char;
+    if (((l >= 'a' && l <= 'z') || (l >= 'A' && l <= 'Z')) &&
+        keyboard_list[i].unicode_value >= 0x80)
+    {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 /* Returns the finger hint(0-9) associated with a given Unicode value */
@@ -552,6 +597,9 @@ int GenerateWordList(const char* wordFn)
 
     /* Convert from UTF-8 to wcs and make sure word is usable: */
     length = ConvertFromUTF8(temp_wide_word, temp_word, FNLEN);
+    TuxInput_StripTrailingCRLF_w(temp_wide_word);
+    TuxInput_NormalizeTarget_w(temp_wide_word);
+    length = wcslen(temp_wide_word);
 
     DOUT(length);
 
@@ -1153,11 +1201,11 @@ int map_keys(wchar_t wide_char, kbd_char* keyboard_entry)
 		keyboard_entry->shift=1;
 		keyboard_entry->finger=7;
 		break;
-	case '.':strcpy(keyboard_entry->keyname,"D010");
+	case '.':strcpy(keyboard_entry->keyname,"D10");
 		keyboard_entry->shift=0;
 		keyboard_entry->finger=8;
 		break;
-	case '>':strcpy(keyboard_entry->keyname,"D010");
+	case '>':strcpy(keyboard_entry->keyname,"D10");
 		keyboard_entry->shift=1;
 		keyboard_entry->finger=8;
 		break;
@@ -1187,12 +1235,13 @@ void GenerateKeyboard(SDL_Surface* keyboard)
   SDL_Surface* tmp = NULL;
   SDL_Rect new;
   int i;
-  int col;
-  char row;
+  int col = -1;
+  char row = 0;
   int render = 1;
   wchar_t t[2];
   char buf[8];
-//  TTF_Font* smallfont = NULL;
+  int drawn[4][14][2];
+  const SDL_Color shift_blue = {0, 60, 155, 255};
 
   DEBUGCODE { printf("Entering GenerateKeyboard\n"); }
 
@@ -1202,12 +1251,7 @@ void GenerateKeyboard(SDL_Surface* keyboard)
     return;
   }
 
-//   smallfont = LoadFont(settings.theme_font_name, 15);
-//   if(!smallfont)
-//   {
-//     DEBUGCODE { printf("Error loading font\n"); }
-//     return;
-//   }
+  memset(drawn, 0, sizeof(drawn));
 
   /* to give us a null-terminated string: */
   t[1] = '\0';
@@ -1215,55 +1259,98 @@ void GenerateKeyboard(SDL_Surface* keyboard)
   /* for every entry in keyboard_list[]:                                  */
   for(i = 0; i < num_chars_used; i++)
   {
+    int row_idx = -1;
+    int box_x = 0;
+    int box_y = 0;
+    int is_shift = keyboard_list[i].shift > 0 ? 1 : 0;
+
     render = 1;
     new.x = 0;
     new.y = 0;
     new.w = 5;
     new.h = 5;
+    row = 0;
+    col = -1;
 
     t[0] = keyboard_list[i].unicode_value;
     sscanf(keyboard_list[i].keyname,"%c%d",&row,&col);
 
-    /* NOTE these values have been tweaked to better center the */
-    /* characters on the key images - DSB.                      */
+    /* Measured 22x22 white keycap origins inside data/images/keyboard/keyboard.png (450x149) */
     switch(row)
     {
-      case 'A': new.y += 6;   new.x += 12; break;
-      case 'B': new.y += 39;  new.x += 23; break;
-      case 'C': new.y += 69;  new.x += 33; break;
-      case 'D': new.y += 100;  new.x += 21; break;
-//      case 'D': new.y += 99;  new.x += 54; break;
-      case 'E': new.y += 129; break;
+      case 'A': row_idx = 0; box_y = 2;  box_x = 3;  if (col > 12) render = 0; break;
+      case 'B': row_idx = 1; box_y = 33; box_x = 13; if (col < 1 || col > 12) render = 0; break;
+      case 'C': row_idx = 2; box_y = 63; box_x = 23; if (col < 1 || col > 11) render = 0; break;
+      case 'D': row_idx = 3; box_y = 93; box_x = 12; if (col < 2 || col > 11) render = 0; break;
+      case 'E': render = 0; break; /* Spacebar needs no text label */
       default: render = 0; break;
     }
 
-    if(!render)
+    if(!render || row_idx < 0 || col < 0 || col >= 14)
       continue;
 
-    new.x += (int)(30.5 * col);
+    if(drawn[row_idx][col][is_shift])
+      continue;
 
-    if(keyboard_list[i].shift > 0)
+    box_x += (int)(30.3 * col);
+    ConvertToUTF8(t, buf, 8);
+
+    if (!settings.use_english)
     {
-      new.x -= 9;
-      if(new.y < 9)
-        new.y -= 5;
-      else
-        new.y -= 9;
+      const SDL_Color* col_ptr = is_shift ? &shift_blue : &black;
+      tmp = SimpleText(buf, 10, col_ptr);
+      if (tmp)
+      {
+        if (is_shift)
+        {
+          new.x = box_x + 2;
+          new.y = box_y + 1;
+        }
+        else
+        {
+          new.x = box_x + 21 - tmp->w;
+          new.y = box_y + 21 - tmp->h;
+          if (new.x < box_x + 1)
+            new.x = box_x + 1;
+          if (new.y < box_y + 1)
+            new.y = box_y + 1;
+        }
+      }
+    }
+    else
+    {
+      tmp = SimpleText(buf, 13, &black);
+      if (tmp)
+      {
+        if (is_shift)
+        {
+          new.x = box_x + 2;
+          new.y = box_y + 1;
+        }
+        else
+        {
+          new.x = box_x + (22 - tmp->w) / 2;
+          new.y = box_y + (22 - tmp->h) / 2;
+          if (new.x < box_x + 1)
+            new.x = box_x + 1;
+          if (new.y < box_y + 1)
+            new.y = box_y + 1;
+        }
+      }
     }
 
-    DEBUGCODE { printf("Making %d : %C\n",i,keyboard_list[i].unicode_value); }
-    ConvertToUTF8(t, buf, 8);
-    tmp = SimpleText(buf, 15, &black);
-//    tmp = TTF_RenderUNICODE_Blended((TTF_Font*)smallfont, t, black);
     if(tmp == NULL)
     {
       fprintf(stderr, "Error Making %d : %C\n", i, keyboard_list[i].unicode_value);
     }
     else
+    {
+      drawn[row_idx][col][is_shift] = 1;
       SDL_BlitSurface(tmp, NULL, keyboard, &new);
+      SDL_FreeSurface(tmp);
+      tmp = NULL;
+    }
   }
-  //Know this is safe - if NULL would have returned above:
-//  TTF_CloseFont(smallfont);
 
   DEBUGCODE { printf("Leaving GenerateKeyboard\n"); }
 }

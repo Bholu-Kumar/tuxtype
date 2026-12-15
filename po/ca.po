@@ -27,14 +27,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "En pausa!"
+msgstr "Joc en pausa!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "En pausa!"
+msgstr "Joc reprès!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -50,12 +48,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Entrenament"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Lliçons"
+msgstr "Lliçons bàsiques"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -63,11 +60,11 @@ msgstr "Escriptura de frases"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Ajuda en Tux a menjar peixos prement les lletres sobre els peixos"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Defenseu les ciutats dels cometes escrivint les seves lletres amb el làser!"
 
 # "Space Cadet" is level 1 in comet zap
 #: src/menu.c:50
@@ -91,54 +88,51 @@ msgstr "Comandant"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Moderat"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Difícil"
+msgstr "Més difícil"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Entrena l'alfabet i l'escriptura de frases"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Entrena les lletres bàsiques"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Entrena l'escriptura de frases"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Opcions addicionals"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Configuració de l'idioma"
+msgstr "Defineix la teva llengua"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Afegeix o suprimeix paraules"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Trieu les tecles per als punts Braille"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Informació del projecte"
+msgstr "Mostra la informació del projecte"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Surt a l'escriptori"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Torna al menú principal"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -222,9 +216,7 @@ msgstr "seg"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -295,19 +287,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Menú principal"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Cascada de peixos"
 
-# types of games
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Instruccions"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Destrucció de cometes"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Opcions"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Configura la llengua"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Edita les llistes de paraules"
 
-# work in progress stuff
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Configura les tecles Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Informació del projecte"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Surt"
 
-# general stuff
-#, fuzzy
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Premeu F5 per al suport de veu"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Premeu F9 per al mode Braille"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Velocitat de la veu"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Seleccionar  |  Fletxes: Ajustar"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Volum dels efectes de so"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Volum de la música"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Velocitat de la veu %s"

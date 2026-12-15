@@ -35,9 +35,79 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "snow.h"
 #include "SDL_extras.h"
 #include "input_methods.h"
+#include "typing_input.h"
+#include "braille.h"
 #include <wctype.h>
 
-void arrange_in_order(wchar_t* str);
+#include "convert_utf.h"
+
+/* Keep dependent vowels and joined consonants with their base. The input
+ * buffer still counts wchar_t units, not visible fish. */
+static int fish_next(const wchar_t *word, int start)
+{
+  int i = start + 1;
+  while (word[i]) {
+    wchar_t c = word[i], prev = word[i-1];
+    if ((c >= 0x0bbe && c <= 0x0bcd) || c == 0x0bd7 || c == 0x0b82 ||
+        (c >= 0x0d3b && c <= 0x0d4d) || c == 0x0d57 ||
+        (c >= 0x0d00 && c <= 0x0d03) || c == 0x200c || c == 0x200d ||
+        ((prev == 0x0bcd || prev == 0x0d4d || prev == 0x200d) &&
+         ((c >= 0x0b95 && c <= 0x0bb9) || (c >= 0x0d15 && c <= 0x0d3a))))
+      ++i;
+    else break;
+  }
+  return i;
+}
+
+static int fish_cells(const wchar_t *word)
+{
+  int n = 0;
+  for (int i = 0; word[i]; i = fish_next(word, i)) ++n;
+  return n;
+}
+
+/* DrawObject queues surface pointers, so retain each fitted glyph until
+ * the next frame or game teardown. */
+typedef struct {
+  wchar_t text[MAX_WORD_SIZE + 1];
+  int highlighted;
+  SDL_Surface *surface;
+} FishGlyph;
+static FishGlyph fish_cache[MAX_FISHIES_HARD + 1][MAX_WORD_SIZE];
+
+static SDL_Surface *fish_glyph(int which, int cell, const wchar_t *text,
+                               int count, int highlighted, int width, int height)
+{
+  if (cell >= MAX_WORD_SIZE || count > MAX_WORD_SIZE) return NULL;
+  FishGlyph *g = &fish_cache[which][cell];
+  if (g->surface && g->highlighted == highlighted &&
+      wcslen(g->text) == (size_t)count && !wcsncmp(g->text, text, count))
+    return g->surface;
+
+  if (g->surface) SDL_DestroySurface(g->surface);
+  wmemcpy(g->text, text, count);
+  g->text[count] = 0;
+  g->highlighted = highlighted;
+  g->surface = BlackOutline_w(g->text, FISHY_FONT_SIZE, highlighted ? &red : &white, 1);
+  SDL_Surface *src = g->surface;
+  if (src && (src->w > width || src->h > height)) {
+    double scale = SDL_min((double)width/src->w, (double)height/src->h);
+    /* Resolve the outline color key before interpolating edge pixels. */
+    SDL_Surface *rgba = SDL_ConvertSurface(src, SDL_PIXELFORMAT_RGBA32);
+    g->surface = rgba ? SDL_ScaleSurface(rgba, SDL_max(1, (int)(src->w*scale)),
+                                  SDL_max(1, (int)(src->h*scale)), SDL_SCALEMODE_LINEAR) : NULL;
+    if (rgba) SDL_DestroySurface(rgba);
+    SDL_DestroySurface(src);
+  }
+  return g->surface;
+}
+
+static void say_fish(const wchar_t *words)
+{
+  char utf8[1024];
+  if (ConvertToUTF8(words, utf8, sizeof utf8))
+    T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", utf8);
+}
 
 /* tts_letter_token: appends the TTS-friendly token for one letter to dest.
  * - For 'a'/'A': uses eSpeak phoneme notation [[eI]] so the letter name "ay"
@@ -60,6 +130,27 @@ static void tts_letter_token(wchar_t *dest, wchar_t ch)
 	}
 }
 
+
+/* Spell visible units rather than isolated combining marks. If typing
+ * stopped inside a cluster, repeat the complete cluster as the hint. */
+static void fish_hint(wchar_t *dest, const wchar_t *word, int typed)
+{
+  wcscpy(dest, word);
+  wcscat(dest, L". ");
+  if (fish_cells(word) < 2) return;
+  for (int pos = 0; word[pos]; ) {
+    int end = fish_next(word, pos);
+    if (end > typed) {
+      if (end == pos + 1)
+        tts_letter_token(dest, word[pos]);
+      else {
+        wcsncat(dest, word + pos, end - pos);
+        wcscat(dest, L" ");
+      }
+    }
+    pos = end;
+  }
+}
 
 /* Should these be constants? */
 static int tux_max_width = 0;                // the max width of the images of tux
@@ -160,7 +251,7 @@ int PlayCascade(int diflevel)
   int y_not;
   int temp_text_frames;
   int temp_text_count;
-  Uint16 key_unicode;
+  wchar_t key_unicode;
   Uint32 last_time, now_time;
   
   
@@ -178,12 +269,6 @@ int PlayCascade(int diflevel)
   //Giving address of variables
   struct_with_data_address.address_of_fishies = &fishies;
 
-
-  //Call announcer function in thread which annonces the word to type 
-  if(settings.tts) {
-	tts_announcer_switch = 1;
-	tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
-  }
 
   DEBUGCODE
   {
@@ -219,10 +304,18 @@ int PlayCascade(int diflevel)
     return 0;
   }
 
-
   /*  --------- Begin outer game loop (cycles once per level): ------------- */
 
   LOG( " starting game \n ");
+
+  /* Call announcer function in thread which annonce the word to type.
+     Thread is always created (after all early-return paths) and idles until
+     settings.tts is enabled, so F5 mid-game starts announcing immediately. */
+  tts_announcer_switch = 1;
+  if (!tts_announcer_thread)
+    tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
+
+  TuxInput_BeginSession(T4K_GetWindow(), NULL, settings.braille != 0);
 
   while (still_playing)
   {
@@ -332,36 +425,57 @@ int PlayCascade(int diflevel)
         {
           exit(0); /* FIXME does memory get cleaned up properly if we do this? */
         }
-        else
+        else if (event.type == SDL_EVENT_TEXT_INPUT)
         {
-          if (event.type == SDL_EVENT_KEY_DOWN)
+          if (!settings.braille)
           {
-            switch (event.key.key)
+            wchar_t decoded[64];
+            size_t decoded_len = TuxInput_TranslateInput(event.text.text, decoded, 64);
+            for (size_t d = 0; d < decoded_len; d++)
             {
+              key_unicode = TuxInput_FoldCase(decoded[d]);
+              UpdateTux(key_unicode, fishies, frame);
+            }
+          }
+        }
+        else if (event.type == SDL_EVENT_KEY_DOWN)
+        {
+          bool handled_control = false;
+          switch (event.key.key)
+          {
               case SDLK_F11:
                 SDL_SaveBMP(screen, "screenshot.bmp");
+                handled_control = true;
                 break;
 
               case SDLK_F5:
                 ToggleTTS();
+                handled_control = true;
                 break;
 
               case SDLK_F9:
                 ToggleBraille();
+                TuxInput_SetBrailleMode(settings.braille != 0);
+                braille_iter = 0;
+                pressed_letters[0] = L'\0';
+                handled_control = true;
                 break;
 
               case SDLK_F6:
                 settings.o_lives = settings.o_lives - 10;
                 curlives = curlives - 10;
+                handled_control = true;
                 break;
 
               case SDLK_F7:
                 settings.o_lives = settings.o_lives + 10;
                 curlives = curlives + 10;
+                handled_control = true;
                 break;
 
 			  case SDLK_RALT:
 				braille_letter_pos = !braille_letter_pos;
+				handled_control = true;
 				break;
 
               case SDLK_F10:
@@ -374,27 +488,30 @@ int PlayCascade(int diflevel)
                 SwitchScreenMode();
                 DrawBackground();
                 ResetObjects();
+                handled_control = true;
                 break;
 
               case SDLK_F12:
                 // SNOW_toggle();
+                handled_control = true;
                 break;
 
 
 			   /* Fish left */
 			   case SDLK_F1:
 				tts_announcer_switch = 2;
+				handled_control = true;
 				break;
 			
 			   /* lives remaining */
 			   case SDLK_F2:
 				tts_announcer_switch = 3;
+				handled_control = true;
 				break;				
 
               case SDLK_ESCAPE:
-				if(settings.tts)
-					stop_tts_announcer();
-				T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("Game Paused."));
+				stop_tts_announcer();
+				T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",gettext("Game Paused."));
                 
                 /* Pause() returns 1 if quitting, */
                 /* 0 if returning to game:        */                
@@ -406,85 +523,64 @@ int PlayCascade(int diflevel)
                 }
                 else  /* Returning to game */
                 {
-				  T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("Pause Released!"));
+				  T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",gettext("Pause Released!"));
 				  //Call announcer function in thread which annonces the word to type
-				  if(settings.tts) {
-						stop_tts_announcer();
-						tts_announcer_switch = 1;
-						tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
-				  }
+				  stop_tts_announcer();
+				  tts_announcer_switch = 1;
+				  if (!tts_announcer_thread)
+					tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
 				  DrawBackground();
 				}
+                handled_control = true;
                 break;
 
-              /*  Don't count modifier keys as keystrokes in game: */ 
-	      case SDLK_RSHIFT:
-	      case SDLK_LSHIFT:
-              case SDLK_RCTRL:
-	      case SDLK_LCTRL:
-              case SDLK_LALT:
-	      case SDLK_RMETA:
-	      case SDLK_LMETA:
-              case SDLK_LSUPER:
-              case SDLK_RSUPER:
-	      //T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"Please don't press modifier keys!");
-	      break;
-
               default:
-              /*----------------------------------------------------*/
-              /* Some other key - player is actually typing!!!!!!!! */
-              /*----------------------------------------------------*/
+                break;
+          }
 
-				/* Store each keys till a key released */
-				if(settings.braille)
-				{
-				   pressed_letters[braille_iter] = (wchar_t)(event.key.key & 0xFFFF);
-                   if (braille_iter < 999) braille_iter++;
-                   pressed_letters[braille_iter] = L'\0';   
-				}
-				else
-				{
-					/* See what Unicode value was typed: */
-					key_unicode = event.key.key;
-
-					DEBUGCODE
-					{fprintf(stderr, "\nkey_unicode = %d\twchar_t = %lc\t\n", key_unicode, key_unicode);}
-
-					/* For now, the cascade game is case-insensitive for input, */
-					/* with only uppercase for answers:                         */
-					if (key_unicode >= 97 && key_unicode <= 122)
-					key_unicode -= 32;  //convert lowercase to uppercase
-					if (key_unicode >= 224 && key_unicode <= 255)
-					key_unicode -= 32; //same for non-US Western European chars
-					if ((key_unicode >= 256) && (key_unicode <= 382))  // Fix for other letters, such as the hungarian letter O with double acute
-						key_unicode -= 1;
-					LOG ("After checking for lower case:\n");
-					DEBUGCODE
-					{fprintf(stderr, "key_unicode = %d\twchar_t = %lc\\n\n", key_unicode, key_unicode);}
-
-					/* Now update with case-folded value: */
-					UpdateTux(key_unicode, fishies, frame);
-				}
+          if (!handled_control && settings.braille && !event.key.repeat &&
+              !TuxInput_IsModifierKey(event.key.key))
+          {
+            wchar_t dot = (wchar_t)(event.key.key & 0xFFFF);
+            int dup = 0;
+            int k_idx;
+            for (k_idx = 0; k_idx < braille_iter; k_idx++)
+            {
+              if (pressed_letters[k_idx] == dot)
+              {
+                dup = 1;
+                break;
+              }
+            }
+            if (!dup && braille_iter < 63)
+            {
+              pressed_letters[braille_iter++] = dot;
+              pressed_letters[braille_iter] = L'\0';
             }
           }
-          else if (event.type == SDL_EVENT_KEY_UP)
+        }
+        else if (event.type == SDL_EVENT_KEY_UP)
 			{
 				/* ----- SDL_EVENT_KEY_UP is Only for Braille Mode -------------*/
 				if(settings.braille)
 				{
+					set_braille_letter_pos(fishies);
 					arrange_in_order(pressed_letters);
 				    if (wcscmp(pressed_letters,L"") != 0)
 				    {
-					   for(i=0;i<100;i++)
+					   for(i=0;i<BRAILLE_MAP_MAX;i++)
 					   {
+						   if (braille_key_value_map[i].key[0] == L'\0')
+							   break;
 						   if (wcscmp(pressed_letters,braille_key_value_map[i].key) == 0)
 						   {
 							   if (braille_letter_pos == 0)
-									UpdateTux(toupper(braille_key_value_map[i].value_begin[0]), fishies, frame);
+									UpdateTux(braille_key_value_map[i].value_begin[0], fishies, frame);
 							   else if (braille_letter_pos == 1)
-									UpdateTux(toupper(braille_key_value_map[i].value_middle[0]), fishies, frame);
+									UpdateTux(braille_key_value_map[i].value_middle[0], fishies, frame);
 							   else
-									UpdateTux(toupper(braille_key_value_map[i].value_end[0]), fishies, frame);																					   
+									UpdateTux(braille_key_value_map[i].value_end[0], fishies, frame);
+							   break;
 						   }
 					   }	   
 				   }
@@ -494,7 +590,6 @@ int PlayCascade(int diflevel)
 			
 			  }
 			}
-        }
       }   /* ------ End of 'while' loop for handling user input ------- */
 
 
@@ -582,8 +677,7 @@ int PlayCascade(int diflevel)
       if (won_level) 
       {
 		 
-		if(settings.tts)
-			stop_tts_announcer();
+		stop_tts_announcer();
   
         if (settings.sys_sound) 
           Mix_PlayChannel(WIN_WAV, sound[WIN_WAV], 0);
@@ -596,7 +690,12 @@ int PlayCascade(int diflevel)
           xamp = 0;
           yamp = 0;
           won_level = 0;
-          T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("Congratulation! Welcome to level %d!"),curlevel+1);		
+          {
+            char lvl_msg[160];
+            snprintf(lvl_msg, sizeof(lvl_msg),
+                     gettext("Congratulation! Welcome to level %d!"), curlevel + 1);
+            T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",lvl_msg);
+          }
         }
         else
         {
@@ -605,7 +704,7 @@ int PlayCascade(int diflevel)
           still_playing = 0;
           xamp = WIN_GAME_XAMP;
           yamp = WIN_GAME_YAMP;
-          T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,
+          T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",
 			gettext("Congratulations! Thank you! please wait till it return to main menu."));
 		}
 
@@ -623,13 +722,12 @@ int PlayCascade(int diflevel)
         xamp = 0;
         yamp = 0;
 
-        if(settings.tts)
-			stop_tts_announcer();        
+        stop_tts_announcer();        
 
         if (settings.sys_sound)
           Mix_PlayChannel(LOSE_WAV, sound[LOSE_WAV], 0);
 
-		T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,gettext("yep you miss it. hahh hahh haa. game over! goodbye!"));
+		T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",gettext("yep you miss it. hahh hahh haa. game over! goodbye!"));
 			
 
         for (i = 0; i < OH_NO_FRAMES; i++)
@@ -683,23 +781,22 @@ int PlayCascade(int diflevel)
      if (still_playing)
      {
 		fishies = 0; //Otherwise thread will announce old words and cause segfault
-		if(settings.tts) {
-			stop_tts_announcer();
-			tts_announcer_switch = 1;
+		stop_tts_announcer();
+		tts_announcer_switch = 1;
+		if (!tts_announcer_thread)
 			tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
-		}
 	 }
 	
     }  /* End of post-level wrap-up  */
   
   }  /*   -------- End outer game loop -------------- */
   
+  TuxInput_EndSession();
 
 
   //N.x.L
   fprintf(stderr,"Exiting game");
-  if(settings.tts)
-	stop_tts_announcer();
+  stop_tts_announcer();
 
 
 
@@ -730,14 +827,19 @@ int PlayCascade(int diflevel)
 
 
 static int check_word( int f ) {
-	int i;
+	size_t i;
+	size_t wlen = wcslen(fish_object[f].word);
 
-	if (wcslen(fish_object[f].word) > tux_object.wordlen) 
+	if (wlen > (size_t)tux_object.wordlen) 
 		return 0;
 
-	for (i=0; i < wcslen(fish_object[f].word); i++) 
-		if (towupper(fish_object[f].word[i]) != towupper(tux_object.word[tux_object.wordlen -  wcslen(fish_object[f].word) + i]))
+	for (i = 0; i < wlen; i++)
+	{
+		wchar_t a = fish_object[f].word[i];
+		wchar_t b = tux_object.word[(size_t)tux_object.wordlen - wlen + i];
+		if (a != b && TuxInput_FoldCase(a) != TuxInput_FoldCase(b))
 			return 0;
+	}
 
 	return 1;
 }
@@ -1034,6 +1136,11 @@ static void FreeGame(void)
 {
   int i;
 
+  for (i = 0; i <= MAX_FISHIES_HARD; ++i)
+    for (int j = 0; j < MAX_WORD_SIZE; ++j) {
+      if (fish_cache[i][j].surface) SDL_DestroySurface(fish_cache[i][j].surface);
+      fish_cache[i][j].surface = NULL;
+    }
   FreeLetters();
 
   LOG( "FreeGame():\n-Freeing Tux Animations\n" );
@@ -1218,8 +1325,8 @@ static void SpawnFishies(int diflevel, int* fishies, int* frame)
   fish_object[*fishies].len = wcslen(new_word); //using wchar_t[] now
   fish_object[*fishies].alive = 1;
   fish_object[*fishies].can_eat = 0;
-  fish_object[*fishies].w = fish_sprite->frame[0]->w * fish_object[*fishies].len;
-  fish_object[*fishies].x = rand() % (screen->w - fish_object[*fishies].w);
+  fish_object[*fishies].w = fish_sprite->frame[0]->w * fish_cells(new_word);
+  fish_object[*fishies].x = rand() % SDL_max(1, screen->w - fish_object[*fishies].w);
   fish_object[*fishies].y = 0;
 
   /* set the percentage of the speed based on length */
@@ -1356,7 +1463,7 @@ static void AddSplat(int* splats, struct fishypoo* f, int* curlives, int* frame)
 
   LOG("Enterint AddSplat()\n");
 
-  for ( i = 0; i < f->len; i++ )
+  for ( i = 0; i < fish_cells(f->word); i++ )
   {
 	splat_object[*splats].x = int_restrict( 0, f->x+(fish_sprite->frame[0]->w*i) + ((fish_sprite->frame[fish_sprite->cur]->w)>>1)-((splat_sprite->frame[0]->w)>>1), screen->w-splat_sprite->frame[0]->h-1 );
 	splat_object[*splats].y = screen->h - splat_sprite->frame[0]->h - 1;
@@ -1395,16 +1502,6 @@ static void DrawFish(int which)
 {
   int j = 0;
   int red_letters = 0;
-  int current_letter;
-  /* 'x_inset' and 'y_inset' are where the glyph to be drawn relative        */
-  /* the fish_sprite graphic:                                                      */
-  const int x_inset = 5;
-  const int y_inset = 0;
-  /* letter_x and letter_y are where the upper left corner of the glyph needs */
-  /* to be located - (e.g. how SDL blitting understands locations)           */
-  int letter_x = 0;
-  int letter_y = 0;
-
   LOG ("Entering DrawFish()\n\n");
 
   SDL_Surface* letter_surface;
@@ -1420,7 +1517,7 @@ static void DrawFish(int which)
   LOG ("DrawFish() - drawing fishies:\n");
 
   /* Draw the fishies: */
-  for (j = 0; j < fish_object[which].len; j++)
+  for (j = 0; j < fish_cells(fish_object[which].word); j++)
   {
     DrawSprite( fish_sprite,
                 fish_object[which].x + (fish_sprite->frame[0]->w * j),
@@ -1455,26 +1552,19 @@ static void DrawFish(int which)
 
     LOG ("Now draw each letter:\n");
 
-    int length = wcslen(fish_object[which].word);
-    for (j = 0; j < length; j++)
-    {
-      current_letter = (int)fish_object[which].word[j];
-
-      if (j < red_letters)
-        letter_surface = GetRedGlyph(current_letter);
-      else
-        letter_surface = GetWhiteGlyph(current_letter);
-
-      /* Set "letter_x" and "letter_y to where we want the letter drawn: */
-      letter_x = fish_object[which].x + (j * fish_sprite->frame[0]->w) + x_inset;
-
-      if (RTL())
-	letter_x = fish_object[which].x + ((length-1-j) * fish_sprite->frame[0]->w) + x_inset;
-
-      letter_y = fish_object[which].y + y_inset;
-
-      if(letter_surface != NULL)
-        DrawObject(letter_surface, letter_x, letter_y);
+    const wchar_t *word = fish_object[which].word;
+    int width = fish_sprite->frame[0]->w, height = fish_sprite->frame[0]->h;
+    int cells = fish_cells(word);
+    for (int pos = 0, cell = 0; word[pos]; ++cell) {
+      int end = fish_next(word, pos);
+      int slot = RTL() ? cells - 1 - cell : cell;
+      letter_surface = fish_glyph(which, cell, word + pos, end - pos,
+                                  end <= red_letters, width, height);
+      if (letter_surface)
+        DrawObject(letter_surface, fish_object[which].x + slot * width +
+                   (width - letter_surface->w)/2,
+                   fish_object[which].y + (height - letter_surface->h)/2);
+      pos = end;
     }
   }
         LOG ("Leaving DrawFish()\n");
@@ -1495,7 +1585,7 @@ static void MoveFishies(int *fishies, int *splats, int *lifes, int *frame)
   {
     if (fish_object[i].alive) 
     {
-      for (j = 0; j < fish_object[i].len; j++)
+      for (j = 0; j < fish_cells(fish_object[i].word); j++)
         EraseSprite( fish_sprite, fish_object[i].x + (fish_sprite->frame[0]->w*j), fish_object[i].y );
 	            
       fish_object[i].y += fish_object[i].dy;
@@ -1589,7 +1679,7 @@ static void CheckCollision(int fishies, int *fish_left, int frame )
 				fish_object[i].alive = 0;
 				fish_object[i].can_eat = 0;
 
-				for (j = 0; j < fish_object[i].len; j++) 
+				for (j = 0; j < fish_cells(fish_object[i].word); j++) 
 					EraseSprite(fish_sprite, (fish_object[i].x + (j * fish_sprite->frame[0]->w)), fish_object[i].y);
 
 				*fish_left = *fish_left - 1;
@@ -1828,24 +1918,28 @@ static void HandleKey(SDL_keysym* key_sym)
 static int tts_announcer(void *struct_address)
 {
 	struct tts_announcer_cascade_data_struct struct_with_data_address = *((struct tts_announcer_cascade_data_struct*)(struct_address));
-	int fishies,i,j,iter;
+	int fishies,i,j;
 	wchar_t buffer[3000];
-#if 1 // FIX: Track last spoken word to prevent TTS stutter
-	static wchar_t last_spoken[9000] = {0};
-#endif
+
 	int fish_object_positions[MAX_FISHIES_HARD + 1];
 	int alive,temp;
-	int pitch_and_rate;
+	
 	int which,correct_position;
 	int max;
-	
+
 	while(1)
 	{
-		//Converting and taking the value of fishies from void address structure 
+		//Converting and taking the value of fishies from void address structure
 		fishies = *struct_with_data_address.address_of_fishies;
-		
+
 		if(tts_announcer_switch == 0)
-			goto end; 
+			goto end;
+		else if (!settings.tts)
+		{
+			tts_announcer_switch = 1;
+			SDL_Delay(100);
+			continue;
+		}
 		else if(tts_announcer_switch == 2)
 		{
 			T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"fish_left %d!",fish_left);
@@ -1906,84 +2000,22 @@ static int tts_announcer(void *struct_address)
 				max = alive;
 
 			//Using this corrected order to say each words and letters
-#if 1 // FIX: Combine words and prevent TTS stutter
+
 			wchar_t combined_buffer[9000] = {0};
 			for(i=0;i<=max;i++)
 			{
 				if(tts_announcer_switch == 0)
 					goto end;
 												
-				//Adding the word
-				wcscpy(buffer,fish_object[fish_object_positions[i]].word);
-				iter = wcslen(fish_object[fish_object_positions[i]].word);
-				buffer[iter] = L'.';iter++;
-				buffer[iter] = L' ';iter++;
-				
-				//Appending letters if word is not alphabet
-				if (1<wcslen(fish_object[fish_object_positions[i]].word))
-				{
-					for(j=0;j<wcslen(fish_object[fish_object_positions[i]].word);j++)
-					{
-						buffer[iter] = L'\0';
-						tts_letter_token(buffer, fish_object[fish_object_positions[i]].word[j]);
-						iter = wcslen(buffer);
-					}
-				}
-				//If not ended with '\0' it will say grabage values also
-				buffer[iter] = L'\0'; 
-				
+				fish_hint(buffer, fish_object[fish_object_positions[i]].word, 0);
 				wcscat(combined_buffer, buffer);
 				wcscat(combined_buffer, L"  ");
 			}
-			
-			pitch_and_rate = DEFAULT_VALUE;
-			if (wcscmp(combined_buffer, last_spoken) != 0)
-			{
-				T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",combined_buffer);
-				wcscpy(last_spoken, combined_buffer);
-			}
-			
-			SDL_Delay(100);
-#else
-			for(i=0;i<=max;i++)
-			{
-				if(tts_announcer_switch == 0)
-					goto end;
-												
-				//Adding the word
-				wcscpy(buffer,fish_object[fish_object_positions[i]].word);
-				iter = wcslen(fish_object[fish_object_positions[i]].word);
-				buffer[iter] = L'.';iter++;
-				buffer[iter] = L' ';iter++;
-				
-				//Appending letters if word is not alphabet
-				if (1<wcslen(fish_object[fish_object_positions[i]].word))
-				{
-					for(j=0;j<wcslen(fish_object[fish_object_positions[i]].word);j++)
-					{
-						buffer[iter] = L'\0';
-						tts_letter_token(buffer, fish_object[fish_object_positions[i]].word[j]);
-						iter = wcslen(buffer);
-					}
-				}
-				//If not ended with '\0' it will say grabage values also
-				buffer[iter] = L'\0'; 
-				
-				//Setting the pitch and rate with respect to y axis
-				pitch_and_rate = ((fish_object[fish_object_positions[i]].y*100)/(screen->h - fish_sprite->frame[0]->h));
-				
-				if (pitch_and_rate < 30)
-					pitch_and_rate = 30;
-				
-				if (pitch_and_rate > 60)
-					pitch_and_rate = 60;
-				
-				T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",buffer);
 
-				SDL_WaitThread(tts_thread,NULL);
-				SDL_Delay(100);
-			}				
-#endif
+			
+			say_fish(combined_buffer);
+			SDL_Delay(100);
+
 		}
 		else
 		{
@@ -2002,17 +2034,6 @@ static int tts_announcer(void *struct_address)
 
 			if (which != -1)
 			{
-				//Adding the word
-				wcscpy(buffer,fish_object[which].word);
-				iter = wcslen(fish_object[which].word);
-				buffer[iter] = L'.';iter++;
-				buffer[iter] = L' ';iter++;
-			
-				//Adding the remaining letters to be announced.
-				//This is as per my PAPA's suggestion (sathyan)  
-				//Eg : "BLUE. B. L. U. E"
-			
-				//Detecting the correct_position
 				correct_position = 0;
 				for(j=0;j<tux_object.wordlen;j++)
 				{
@@ -2028,42 +2049,9 @@ static int tts_announcer(void *struct_address)
 					}
 				
 				}
-				//Appending each letters from correct_position if word is not alphabet
-				if (1<wcslen(fish_object[which].word))
-				{
-					for(j=correct_position;j<wcslen(fish_object[which].word);j++)
-					{
-						//Skipping if the letter is in orange color. if not it will be appended
-						buffer[iter] = L'\0';
-						tts_letter_token(buffer, fish_object[which].word[j]);
-						iter = wcslen(buffer);
-					}
-				}
-				//If not ended with '\0' it will say grabage values also
-				buffer[iter] = L'\0';
-				
-				//Setting the pitch and rate with respect to y axis
-				pitch_and_rate = ((fish_object[which].y*100)/(screen->h - fish_sprite->frame[0]->h));
-				
-				if (pitch_and_rate < 30)
-					pitch_and_rate = 30;
-				
-				if (pitch_and_rate > 60)
-					pitch_and_rate = 60;
-				 
-				
-#if 1 // FIX: Prevent TTS stutter
-				if (wcscmp(buffer, last_spoken) != 0)
-				{
-					T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",buffer);				
-					wcscpy(last_spoken, buffer);
-				}
+				fish_hint(buffer, fish_object[which].word, correct_position);
+				say_fish(buffer);
 				SDL_Delay(100);
-#else
-				T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",buffer);				
-				SDL_WaitThread(tts_thread,NULL);
-				SDL_Delay(100);
-#endif
 				fprintf(stderr,"\nBraille_Letter_Pos = %d",braille_letter_pos);
 			}
 			else
@@ -2096,45 +2084,57 @@ static void stop_tts_announcer()
  ****************************************************************/
 static void set_braille_letter_pos(int fishies)
 {
-	int which,i,correct_position;
+	int which = -1;
+	int best_splat = 0;
+	int i;
 
-    if (tux_object.wordlen == 0)
-    {
-		braille_letter_pos = 0;
-	}
-	else
+	braille_letter_pos = 0;
+
+	if (tux_object.wordlen > 0)
 	{
-		//Detecting the corrent typing fish
-		which = -1;
-		for (i=0;i<fishies;i++)
+		for (i = 0; i < fishies; i++)
 		{
-			//Comaparing fish_object[i].splat_time;
-			if (!fish_object[i].can_eat && fish_object[i].alive)
+			if (!fish_object[i].can_eat && fish_object[i].alive &&
+			    fish_object[i].len > tux_object.wordlen)
 			{
-				if (0 == wcsncmp(fish_object[i].word,tux_object.word,tux_object.wordlen))
-					which = i;		
-			}
-		}
-		//Detecting the correct_position if word is not null
-		if (which != -1){
-			correct_position = 0;
-			for(i=0;i<tux_object.wordlen;i++)
-			{
-				if (tux_object.word[i] == fish_object[which].word[i])
+				int k, match = 1;
+				for (k = 0; k < tux_object.wordlen; k++)
 				{
-					correct_position+=1;
+					if (TuxInput_FoldCase(fish_object[i].word[k]) != TuxInput_FoldCase(tux_object.word[k]))
+					{
+						match = 0;
+						break;
+					}
+				}
+				if (match && (which == -1 || fish_object[i].splat_time < best_splat))
+				{
+					best_splat = fish_object[i].splat_time;
+					which = i;
 				}
 			}
-			//Braille letter Position should be 2 if next letter is end
-			if (tux_object.wordlen == fish_object[which].len-1)
-				braille_letter_pos = 2;
-			else
-				braille_letter_pos = 1;
 		}
-		else{
-			braille_letter_pos = 0;
+		if (which != -1)
+		{
+			wchar_t next_ch = fish_object[which].word[tux_object.wordlen];
+			if (braille_find_entry(next_ch, settings.use_english, &braille_letter_pos) < 0)
+				braille_letter_pos = (tux_object.wordlen == fish_object[which].len - 1) ? 2 : 1;
+			return;
 		}
 	}
+
+	for (i = 0; i < fishies; i++)
+	{
+		if (!fish_object[i].can_eat && fish_object[i].alive && fish_object[i].len > 0)
+		{
+			if (which == -1 || fish_object[i].splat_time < best_splat)
+			{
+				best_splat = fish_object[i].splat_time;
+				which = i;
+			}
+		}
+	}
+	if (which != -1)
+		braille_find_entry(fish_object[which].word[0], settings.use_english, &braille_letter_pos);
 }
 
 

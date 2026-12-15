@@ -28,14 +28,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Παύση!"
+msgstr "Το παιχνίδι σε παύση!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Παύση!"
+msgstr "Συνέχιση παιχνιδιού!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -51,12 +49,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Εκπαίδευση"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Μαθήματα"
+msgstr "Βασικά Μαθήματα"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -64,11 +61,11 @@ msgstr "Δακτυλογράφηση Φράσεων"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Βοήθησε τον Tux να φάει ψάρια πατώντας τα γράμματα πάνω τους"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Προστάτεψε τις πόλεις από τους κομήτες πληκτρολογώντας τα γράμματά τους με λέιζερ!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -88,54 +85,51 @@ msgstr "Διοικητής"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Μέτριο"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Δύσκολο"
+msgstr "Πολύ δύσκολο"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Εξάσκηση στα γράμματα και τη δακτυλογράφηση φράσεων"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Εξάσκηση στα βασικά γράμματα"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Εξάσκηση στη δακτυλογράφηση προτάσεων"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Πρόσθετες επιλογές"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Ρυθμίσεις Γλώσσας"
+msgstr "Ορίστε τη γλώσσα σας"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Προσθήκη ή αφαίρεση λέξεων"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Επιλέξτε τα πλήκτρα σας για τις κουκκίδες Μπράιγ"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Πληροφορίες Έργου"
+msgstr "Δείτε πληροφορίες για το έργο"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Έξοδος στην επιφάνεια εργασίας"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Επιστροφή στο κύριο μενού"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -217,9 +211,7 @@ msgstr "δευτ."
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -290,12 +282,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Κύριο Μενού"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Καταρράκτης Ψαριών"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Οδηγίες"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Κυνηγός Κομητών"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Επιλογές"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Επιλογή Γλώσσας"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Επεξεργασία Λίστας Λέξεων"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Ρύθμιση Πλήκτρων Μπράιγ"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Πληροφορίες Έργου"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Έξοδος"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Πατήστε F5 για φωνητική υποστήριξη"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Πατήστε F9 για λειτουργία Μπράιγ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Ταχύτητα ομιλίας"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Επιλογή  |  Βέλη: Ρύθμιση"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Ένταση ηχητικών εφέ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Ένταση μουσικής"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Ταχύτητα ομιλίας %s"

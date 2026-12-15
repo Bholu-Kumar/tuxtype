@@ -15,8 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Lokalize 1.1\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/laser.c:557
 #, c-format
@@ -29,14 +28,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Прыпынена!"
+msgstr "Гульня прыпынена!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Прыпынена!"
+msgstr "Гульня працягнута!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -52,12 +49,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Трэніроўка"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Заняткі"
+msgstr "Асноўныя заняткі"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -65,11 +61,11 @@ msgstr "Пячатаць фразы"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Дапамажыце Таксу з'есці рыб, націскаючы літары на іх"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Абараняйце гарады ад камет, набіраючы літары з дапамогай лазера!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -89,54 +85,51 @@ msgstr "Капітан"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Умераны"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Цяжкі"
+msgstr "Найцяжэйшы"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Трэніроўка літар і друку фраз"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Трэніроўка асноўных літар"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Трэніроўка друку сказаў"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Дадатковыя налады"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Выбар мовы"
+msgstr "Абярыце вашу мову"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Дадаць або выдаліць словы"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Абярыце клавішы для кропак Брайля"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Інфармацыя а праекце"
+msgstr "Прагледзець інфармацыю пра праект"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Выйсці на працоўны стол"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Вярнуцца ў галоўнае меню"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -214,13 +207,11 @@ msgstr "Ой, не!"
 
 #: src/practice.c:717
 msgid "sec"
-msgstr ""
+msgstr "сек"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -291,12 +282,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Галоўнае меню"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Рыбны дождж"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Інструкцыі"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Каметны ўдар"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Налады"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Выбар мовы"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Рэдагаваць спісы слоў"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Наладзіць клавішы Брайля"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Інфармацыя пра праект"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Выйсці"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Націсніце F5 для галасавой падтрымкі"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Націсніце F9 для рэжыму Брайля"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Хуткасць маўлення"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Выбар  |  Стрэлкі: Рэгуляваць"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Гучнасць гукавых эфектаў"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Гучнасць музыкі"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Хуткасць маўлення %s"

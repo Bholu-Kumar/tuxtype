@@ -3,7 +3,6 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # Mobin M <mobinmohan@gmail.com>, 2008
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Tuxtype\n"
@@ -11,8 +10,7 @@ msgstr ""
 "POT-Creation-Date: 2026-07-23 16:17+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Mobin M <mobinmohan@gmail.com>\n"
-"Language-Team: Swathanthra|സ്വതന്ത്ര Malayalam|മലയാളം Computing|കമ്പ്യൂട്ടിങ്ങ് <smc-"
-"discuss@googlegroups.com>\n"
+"Language-Team: Swathanthra|സ്വതന്ത്ര Malayalam|മലയാളം Computing|കമ്പ്യൂട്ടിങ്ങ് <smc-discuss@googlegroups.com>\n"
 "Language: ml\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -120,3 +118,106 @@ msgstr "ഡെസ്ക്ടോപ്പിലേക്ക് മടങ്ങ�
 msgid "Return to the main menu"
 msgstr "പ്രധാന മെനുവിലേക്ക് മടങ്ങുക"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "ശബ്ദ സഹായത്തിനായി F5 അമർത്തുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "ബ്രെയ്‌ലി മോഡിനായി F9 അമർത്തുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Paused!"
+msgstr "തൽക്കാലം നിർത്തി!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound Effects Volume"
+msgstr "ശബ്ദങ്ങളുടെ ശബ്ദനിലവാരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music Volume"
+msgstr "സംഗീതത്തിന്റെ ശബ്ദനിലവാരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "സംസാര വേഗത"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound & Music Disabled"
+msgstr "ശബ്ദവും സംഗീതവും നിർജ്ജീവമാക്കി"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: തിരഞ്ഞെടുക്കുക  |  അമ്പടയാളങ്ങൾ: ക്രമീകരിക്കുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press escape again to return to menu"
+msgstr "മെനുവിലേക്ക് മടങ്ങാൻ Esc വീണ്ടും അമർത്തുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press space bar to return to game"
+msgstr "കളിയിലേക്ക് മടങ്ങാൻ സ്പേസ് ബാർ അമർത്തുക"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "ശബ്ദങ്ങളുടെ ശബ്ദനിലവാരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "സംഗീതത്തിന്റെ ശബ്ദനിലവാരം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "സംസാര വേഗത %s"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Game Paused!"
+msgstr "കളി താൽക്കാലം നിർത്തി!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Pause Released!"
+msgstr "കളി പുനരാരംഭിച്ചു!"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Time"
+msgstr "സമയം"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "sec"
+msgstr "സെക്കന്റ്"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Chars"
+msgstr "അക്ഷരങ്ങൾ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "CPM"
+msgstr "CPM"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "WPM"
+msgstr "WPM"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Errors"
+msgstr "തെറ്റുകൾ"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Accuracy"
+msgstr "കൃത്യത"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Braille output enabled"
+msgstr "ബ്രെയ്‌ലി ഔട്ട്‌പുട്ട് സജ്ജമാക്കി"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Braille output disabled"
+msgstr "ബ്രെയ്‌ലി ഔട്ട്‌പുട്ട് നിർജ്ജീവമാക്കി"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Text to speech enabled."
+msgstr "ടെക്സ്റ്റ്-ടു-സ്പീച്ച് സജ്ജമാക്കി."
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Text to speech disabled."
+msgstr "ടെക്സ്റ്റ്-ടു-സ്പീച്ച് നിർജ്ജീവമാക്കി."

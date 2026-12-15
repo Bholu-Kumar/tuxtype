@@ -43,6 +43,8 @@ wchar_t* GetWord(void);
 SDL_Surface* GetWhiteGlyph(wchar_t t);
 SDL_Surface* GetRedGlyph(wchar_t t);
 int LoadKeyboard(void);
+bool GetThemeMappedChar(char latin_char, wchar_t* out_unicode);
+int ThemeUsesBuiltinKeymap(void);
 int GetFinger(int i);
 int RenderLetters(int font_size);
 int GetIndex(wchar_t uni_char);

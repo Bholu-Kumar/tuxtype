@@ -216,9 +216,7 @@ msgstr ""
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -288,13 +286,3 @@ msgstr ""
 #: src/titlescreen.c:1360
 msgid "SCORE"
 msgstr ""
-
-
-
-
-
-
-
-
-
-

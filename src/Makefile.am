@@ -83,6 +83,7 @@ tuxtype_SOURCES = 	\
 	snow.c		\
 	theme.c		\
 	titlescreen.c	\
+	typing_input.c	\
 	braille.c	\
 	menu.c
 
@@ -108,5 +109,6 @@ EXTRA_DIST =		\
 	SDL_extras.h	\
 	snow.h		\
         titlescreen.h	\
+	typing_input.h	\
 	braille.h	\
 	menu.h

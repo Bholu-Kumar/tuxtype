@@ -23,14 +23,12 @@ msgid "yep you miss it. hahh hahh haa. game over! you scored %d goodbye!"
 msgstr ""
 
 #: src/laser.c:754
-#, fuzzy
 msgid "Game Paused!"
-msgstr "Пауза!"
+msgstr "Гру призупинено!"
 
 #: src/laser.c:757 src/playgame.c:375
-#, fuzzy
 msgid "Pause Released!"
-msgstr "Пауза!"
+msgstr "Гру продовжено!"
 
 #: src/loaders.c:113 src/main.c:189 src/playgame.c:777
 msgid "Fish"
@@ -46,12 +44,11 @@ msgstr ""
 
 #: src/menu.c:45
 msgid "Training"
-msgstr ""
+msgstr "Навчання"
 
 #: src/menu.c:46
-#, fuzzy
 msgid "Basic Lessons"
-msgstr "Уроки"
+msgstr "Базові уроки"
 
 #: src/menu.c:47
 msgid "Phrase Typing"
@@ -59,11 +56,11 @@ msgstr "Введення Фраз"
 
 #: src/menu.c:48
 msgid "Help Tux eat fish by pressing the letters on the fish"
-msgstr ""
+msgstr "Допоможіть Таксу з'їсти рибку, натискаючи літери на ній"
 
 #: src/menu.c:49
 msgid "Defend the cities from comets by typing letter on them using laser!"
-msgstr ""
+msgstr "Захищайте міста від комет, набираючи літери на них лазером!"
 
 #: src/menu.c:50
 msgid "Space Cadet"
@@ -83,54 +80,51 @@ msgstr "Командер"
 
 #: src/menu.c:54
 msgid "Moderate"
-msgstr ""
+msgstr "Помірно"
 
 #: src/menu.c:55
-#, fuzzy
 msgid "Hardest"
-msgstr "Тяжко"
+msgstr "Найважче"
 
 #: src/menu.c:56
 msgid "Train alphabets and phrase typing"
-msgstr ""
+msgstr "Тренування алфавіту та введення фраз"
 
 #: src/menu.c:57
 msgid "Train basic alphabets"
-msgstr ""
+msgstr "Тренування основних літер"
 
 #: src/menu.c:58
 msgid "Train typing sentences"
-msgstr ""
+msgstr "Тренування набору речень"
 
 #: src/menu.c:59
 msgid "Additional options"
-msgstr ""
+msgstr "Додаткові параметри"
 
 #: src/menu.c:60
-#, fuzzy
 msgid "Set your language"
-msgstr "Установка Мови"
+msgstr "Оберіть вашу мову"
 
 #: src/menu.c:61
 msgid "Add or remove words"
-msgstr ""
+msgstr "Додати або видалити слова"
 
 #: src/menu.c:62
 msgid "Choose your own keys for representing braille dots"
-msgstr ""
+msgstr "Оберіть клавіші для точок Брайля"
 
 #: src/menu.c:63
-#, fuzzy
 msgid "See the project info"
-msgstr "Інформація Про Проект"
+msgstr "Переглянути інформацію про проєкт"
 
 #: src/menu.c:64
 msgid "Exit to your desktop"
-msgstr ""
+msgstr "Вийти на стільницю"
 
 #: src/menu.c:65
 msgid "Return to the main menu"
-msgstr ""
+msgstr "Повернутися до головного меню"
 
 #: src/pause.c:289
 msgid "Sound Effects Volume"
@@ -212,9 +206,7 @@ msgstr "сек"
 
 #: src/practice.c:866
 #, c-format
-msgid ""
-"Wow. you completed sentence with %s characters in \t\t\t      %s time, your "
-"speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
+msgid "Wow. you completed sentence with %s characters in \t\t\t      %s time, your speed is %s word per minut and \t\t\t      percentage of accuracy is %s"
 msgstr ""
 
 #: src/practice.c:1632
@@ -285,12 +277,70 @@ msgstr ""
 msgid "SCORE"
 msgstr ""
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Main Menu"
+msgstr "Головне меню"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Fish Cascade"
+msgstr "Рибний водоспад"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Instructions"
+msgstr "Інструкції"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Comet Zap"
+msgstr "Кометний удар"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Options"
+msgstr "Параметри"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Language"
+msgstr "Вибір мови"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Edit Word Lists"
+msgstr "Редагувати списки слів"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Setup Braille Keys"
+msgstr "Налаштування клавіш Брайля"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Project Info"
+msgstr "Про проєкт"
 
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Quit"
+msgstr "Вихід"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F5 for speech support"
+msgstr "Натисніть F5 для голосової підтримки"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Press F9 for Braille mode"
+msgstr "Натисніть F9 для режиму Брайля"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech Rate"
+msgstr "Швидкість мовлення"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Tab: Select  |  Arrows: Adjust"
+msgstr "Tab: Вибір  |  Стрілки: Налаштувати"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Sound effects volume"
+msgstr "Гучність звукових ефектів"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Music volume"
+msgstr "Гучність музики"
+
+#: data/menus/main_menu.xml src/titlescreen.c src/pause.c
+msgid "Speech rate %s"
+msgstr "Швидкість мовлення %s"
