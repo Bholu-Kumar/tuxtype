@@ -91,6 +91,7 @@ static SDL_Surface* hint_surf1 = NULL;
 static SDL_Surface* hint_surf2 = NULL;
 static SDL_Rect hint_rect1;
 static SDL_Rect hint_rect2;
+static int startup_hints_pending = 0;
 
 /* locations we need */
 SDL_Rect bkg_rect,
@@ -322,6 +323,7 @@ void TitleScreen(void)
         /* Finish parsing user options */
        // initialize_options_user();
         /* Start the main menu */
+        startup_hints_pending = 1;
         RunMainMenu();
     //}
 
@@ -548,6 +550,12 @@ void HandleTitleScreenAnimations_Reset(bool reset)
     if (hint_surf2) {
         SDL_BlitSurface(hint_surf2, NULL, T4K_GetScreen(), &hint_rect2);
         T4K_UpdateRect(T4K_GetScreen(), &hint_rect2);
+    }
+
+    if (!reset && startup_hints_pending) {
+        startup_hints_pending = 0;
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s", _("Press F5 for speech support."));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s", _("Press F9 for Braille mode."));
     }
 
     frame_counter++;
