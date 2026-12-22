@@ -115,6 +115,16 @@ int Pause(void)
 
 	T4K_PresentScreen();
 
+	/* Announce initial selected option after "Game Paused" finishes */
+	if (settings.sys_sound) {
+		if (selected_opt == SEL_SFX)
+			T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, _("Sound effects volume"));
+		else if (selected_opt == SEL_MUSIC)
+			T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, _("Music volume"));
+		else if (selected_opt == SEL_SPEECH_RATE)
+			T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, _("Speech rate %s"), get_speech_rate_label(tts_rate));
+	}
+
 	SDL_EnableKeyRepeat( 1, 20 );
 
 	/* --- wait for space, click, or exit --- */
