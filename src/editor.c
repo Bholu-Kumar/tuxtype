@@ -57,6 +57,9 @@ void ChooseListToEdit(void)
   int stop = 0;
   int loc = 0;
   int old_loc = 1;
+  int selected_btn = -1;
+  int old_selected_btn = -1;
+  int initial_announce = 1;
   int num_lists = 0;
   int i, j = 0;
   int redraw = 0;
@@ -304,19 +307,55 @@ void ChooseListToEdit(void)
             break; 
           }
 
-          // User going to actual word editing:
+          if (event.key.key == SDLK_TAB)
+          {
+            if (event.key.mod & SDL_KMOD_SHIFT)
+              selected_btn = (selected_btn <= 0) ? Done : (selected_btn - 1);
+            else
+              selected_btn = (selected_btn < 0) ? New : ((selected_btn + 1) % 3);
+
+            if (selected_btn == New)
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("New"));
+            else if (selected_btn == Remove)
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("Remove"));
+            else if (selected_btn == Done)
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("Done"));
+            redraw = 1;
+            break;
+          }
+
+          // User going to actual word editing or activating Tab-selected button:
           if ((event.key.key == SDLK_RETURN)
            || (event.key.key == SDLK_SPACE))
           {
-            EditWordList(file_names[loc]);
-            loc = 0;
-            redraw = 1;
+            if (selected_btn == New)
+            {
+              change = CreateNewWordList();
+              if (!change)
+                redraw = 1;
+            }
+            else if (selected_btn == Remove)
+            {
+              ChooseRemoveList(list_titles[loc], file_names[loc]);
+              change = 1;
+            }
+            else if (selected_btn == Done)
+            {
+              stop = 1;
+            }
+            else
+            {
+              EditWordList(file_names[loc]);
+              loc = 0;
+              redraw = 1;
+            }
             break;
           }
           // Go to top of previous page:
           if ((event.key.key == SDLK_LEFT)
            || (event.key.key == SDLK_PAGEUP))
           {
+            selected_btn = -1;
             if (loc - (loc % 8) - 8 >= 0)
               loc = loc - (loc % 8) - 8;
           }
@@ -324,18 +363,21 @@ void ChooseListToEdit(void)
           if ((event.key.key == SDLK_RIGHT)
            || (event.key.key == SDLK_PAGEDOWN))
           {
+            selected_btn = -1;
             if (loc - (loc % 8) + 8 < num_lists)
               loc = (loc - (loc % 8) + 8);
           }
 
           if (event.key.key == SDLK_UP)
           {
+            selected_btn = -1;
             if (loc > 0)
               loc--;
           }
 
           if (event.key.key == SDLK_DOWN)
           {
+            selected_btn = -1;
             if (loc + 1 < num_lists)
               loc++;
           }
@@ -420,7 +462,7 @@ void ChooseListToEdit(void)
 
 
     /* Redraw if a different menu entry is selected: */
-    if (old_loc != loc || redraw == 1)
+    if (old_loc != loc || old_selected_btn != selected_btn || redraw == 1)
     {
       int start;
 
@@ -437,6 +479,20 @@ void ChooseListToEdit(void)
       SDL_BlitSurface(REMOVE, NULL, screen, &button_text_rect[Remove]);
       SDL_BlitSurface(done_button, NULL, screen, &button_rect[Done]);
       SDL_BlitSurface(DONE, NULL, screen, &button_text_rect[Done]);
+
+      if (selected_btn >= New && selected_btn <= Done)
+      {
+        SDL_Rect r = button_rect[selected_btn];
+        Uint32 hl_color = SDL_MapSurfaceRGB(screen, 255, 255, 0);
+        SDL_Rect top    = { r.x - 2, r.y - 2, r.w + 4, 2 };
+        SDL_Rect bottom = { r.x - 2, r.y + r.h, r.w + 4, 2 };
+        SDL_Rect left_b = { r.x - 2, r.y, 2, r.h };
+        SDL_Rect right_b = { r.x + r.w, r.y, 2, r.h };
+        SDL_FillSurfaceRect(screen, &top, hl_color);
+        SDL_FillSurfaceRect(screen, &bottom, hl_color);
+        SDL_FillSurfaceRect(screen, &left_b, hl_color);
+        SDL_FillSurfaceRect(screen, &right_b, hl_color);
+      }
 
       start = loc - (loc % 8);
 
@@ -455,11 +511,30 @@ void ChooseListToEdit(void)
       if (start + 8 < num_lists) 
         SDL_BlitSurface(right, NULL, screen, &rightRect);
 
-      T4K_PresentScreen(); 
+      T4K_PresentScreen();
+
+      if (initial_announce)
+      {
+        initial_announce = 0;
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s.", _("Word List Editor"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To add a new word list, click the 'NEW' button"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"));
+        if (loc >= 0 && loc < num_lists && list_titles[loc])
+          T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s", _(list_titles[loc]));
+      }
+      else if (selected_btn == -1 && (old_loc != loc || old_selected_btn != selected_btn) &&
+          loc >= 0 && loc < num_lists && list_titles[loc])
+      {
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _(list_titles[loc]));
+      }
+
       redraw = 0;
     }
     SDL_Delay(40);
     old_loc = loc;
+    old_selected_btn = selected_btn;
   }
 
   /* Cleanup all dynamically-allocated memory: */
