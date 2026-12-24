@@ -88,7 +88,7 @@ static SDL_Surface *fish_glyph(int which, int cell, const wchar_t *text,
   wmemcpy(g->text, text, count);
   g->text[count] = 0;
   g->highlighted = highlighted;
-  g->surface = BlackOutline_w(g->text, FISHY_FONT_SIZE, highlighted ? &red : &white, 1);
+  g->surface = BlackOutline_w(g->text, FISHY_FONT_SIZE, highlighted ? &red : &white, count);
   SDL_Surface *src = g->surface;
   if (src && (src->w > width || src->h > height)) {
     double scale = SDL_min((double)width/src->w, (double)height/src->h);
@@ -309,11 +309,9 @@ int PlayCascade(int diflevel)
   LOG( " starting game \n ");
 
   /* Call announcer function in thread which annonce the word to type.
-     Thread is always created (after all early-return paths) and idles until
-     settings.tts is enabled, so F5 mid-game starts announcing immediately. */
+     Thread is created after initial level setup so startup lives announcement
+     is queued first and not interrupted. */
   tts_announcer_switch = 1;
-  if (!tts_announcer_thread)
-    tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
 
   TuxInput_BeginSession(T4K_GetWindow(), NULL, settings.braille != 0);
 
@@ -395,6 +393,15 @@ int PlayCascade(int diflevel)
       }
 
       setup_new_level = 0;
+
+      if (curlevel == 0)
+      {
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT,
+                    gettext("Level %d. %d lives remaining."), curlevel + 1, curlives);
+      }
+
+      if (!tts_announcer_thread)
+        tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
 
       LOG( "->>PLAYING THE GAME\n" );
 
@@ -691,9 +698,10 @@ int PlayCascade(int diflevel)
           yamp = 0;
           won_level = 0;
           {
-            char lvl_msg[160];
+            char lvl_msg[192];
             snprintf(lvl_msg, sizeof(lvl_msg),
-                     gettext("Congratulation! Welcome to level %d!"), curlevel + 1);
+                     gettext("Congratulation! Welcome to level %d! %d lives remaining. %d fish remaining."),
+                     curlevel + 1, curlives, fish_left);
             T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",lvl_msg);
           }
         }
@@ -2019,36 +2027,35 @@ static int tts_announcer(void *struct_address)
 		}
 		else
 		{
-			//Detecting the corrent typing fish
+			//Detecting the currently-matched fish (suffix match, matching DrawFish/check_word)
+			int typed_len = tux_object.wordlen;
+			int best_match_len = 0;
 			which = -1;
-			for (i=0;i<fishies;i++)
+			for (i = 0; i < fishies; i++)
 			{
-				//Comaparing fish_object[i].splat_time;
 				if (!fish_object[i].can_eat && fish_object[i].alive)
 				{
-					j = wcsncmp(fish_object[i].word,tux_object.word,tux_object.wordlen);
-					if (j == 0)
-						which = i;		
+					int start = 0;
+					while (start < typed_len)
+					{
+						int rem = typed_len - start;
+						if (wcsncmp(fish_object[i].word, tux_object.word + start, rem) == 0)
+						{
+							if (rem > best_match_len)
+							{
+								best_match_len = rem;
+								which = i;
+							}
+							break;
+						}
+						start++;
+					}
 				}
 			}
 
 			if (which != -1)
 			{
-				correct_position = 0;
-				for(j=0;j<tux_object.wordlen;j++)
-				{
-					if (tux_object.word[j] == fish_object[which].word[j])
-					{
-						correct_position+=1;
-					}
-					else
-					{
-						tux_object.wordlen = 0;
-						tux_object.word[0] = L'\0';
-						break;
-					}
-				
-				}
+				correct_position = best_match_len;
 				fish_hint(buffer, fish_object[which].word, correct_position);
 				say_fish(buffer);
 				SDL_Delay(100);
@@ -2056,8 +2063,7 @@ static int tts_announcer(void *struct_address)
 			}
 			else
 			{
-				tux_object.wordlen = 0;
-				tux_object.word[0] = L'\0';
+				SDL_Delay(100);
 			}
 		
 		}

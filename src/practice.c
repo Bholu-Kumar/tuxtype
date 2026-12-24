@@ -429,8 +429,16 @@ int Phrases(wchar_t* pphrase )
         switch (event.key.key)
         {
           case SDLK_ESCAPE:
+            /* Announce game pause before opening menu */
+            T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", gettext("Game Paused."));
+
             if (Pause() == 1)
               quit = 1;
+            else
+            {
+              /* Announce pause released when returning to game */
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", gettext("Pause Released!"));
+            }
             state = 1;
             handled_control = true;
             break;
@@ -727,7 +735,7 @@ int Phrases(wchar_t* pphrase )
             /* if we are just doing a single phrase passed as arg to function, */
             /* we stop here:                                                   */
             if (once_only)
-              quit = 1;
+              quit = 2; /* completed phrase normally */
             else  /* means we are using the phrases from the file */
             {
               /* Go on to next phrase, or back to first one if all done */
@@ -887,7 +895,7 @@ int Phrases(wchar_t* pphrase )
 
   practice_unload_media();
 
-  return quit;
+  return (quit == 1) ? 1 : 0;
 }
 
 

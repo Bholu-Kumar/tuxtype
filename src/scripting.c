@@ -1604,15 +1604,9 @@ static void run_script(void)
         {
           wchar_t wide_buf[FNLEN];
           ConvertFromUTF8(wide_buf, curItem->data, FNLEN);
-          if (curItem->goal > 0)
+          if (Phrases(wide_buf) == 1)
           {
-            //printf( "goal is %d\n", curItem->goal );
-            Phrases(wide_buf);
-          }
-          else
-          {
-            //printf( "No goal \n" );
-            Phrases(wide_buf);
+            curPage = NULL;
           }
           break;
         }
@@ -1622,6 +1616,9 @@ static void run_script(void)
           /* do nothing */
         }
       }
+
+      if (curPage == NULL)
+        break;
 
       if (curItem->next == NULL && curPage != NULL)
       {
