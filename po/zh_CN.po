@@ -349,3 +349,79 @@ msgstr "音乐音量"
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Speech rate %s"
 msgstr "语速 %s"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "词表编辑器"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "要添加新词表，请点击 'NEW' 按钮"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "要删除词表，请用方向键选择后点击 'REMOVE' 按钮或按 'DELETE' 键"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "要编辑词表，请用方向键选择后按 'RETURN' 键"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "要退出词表编辑器，请按 'ESC' 键或点击 'DONE' 按钮"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "新建"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "删除"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "完成"
+
+#: src/editor.c
+msgid "New"
+msgstr "新建"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "删除"
+
+#: src/editor.c
+msgid "Done"
+msgstr "完成"
+
+#: src/editor.c
+msgid "OK"
+msgstr "确定"
+
+#: src/editor.c
+msgid "CANCEL"
+msgstr "取消"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "取消"
+
+#: src/editor.c
+msgid "NEVERMIND"
+msgstr "算了"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "算了"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "创建新词表"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "输入新词表的名称，按 'OK' 或 'RETURN' 保存"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "确定要删除此词表吗:"

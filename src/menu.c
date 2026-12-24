@@ -558,8 +558,10 @@ static int chooseWordlist(void)
             {
               loc = loc - (loc % 8) + i;
               ClearWordList(); /* clear old selection */
-              GenerateWordList(wordlistFile[loc]); 
-              stop = 1;
+              if (GenerateWordList(wordlistFile[loc]) > 0)
+                stop = 1;
+              else
+                T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("No words in list"));
               break;
             }
           }
@@ -576,8 +578,10 @@ static int chooseWordlist(void)
           if (event.key.key == SDLK_RETURN)
           {
             ClearWordList(); /* clear old selection */
-            GenerateWordList(wordlistFile[loc]); 
-            stop = 1;
+            if (GenerateWordList(wordlistFile[loc]) > 0)
+              stop = 1;
+            else
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("No words in list"));
             break;
           }
 

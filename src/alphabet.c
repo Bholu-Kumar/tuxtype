@@ -529,10 +529,17 @@ wchar_t* GetWord(void)
   }
 
   /* Now pick one: */
-  do
+  if (num_words == 1)
   {
-    choice = (rand() % num_words);
-  } while ((choice == last_choice) || (num_words < 2));
+    choice = 0;
+  }
+  else
+  {
+    do
+    {
+      choice = (rand() % num_words);
+    } while (choice == last_choice);
+  }
 
   last_choice = choice;
 
@@ -554,7 +561,6 @@ wchar_t* GetWord(void)
 int GenerateWordList(const char* wordFn)
 {
   int j;
-  int ret;
   char temp_word[FNLEN];
   wchar_t temp_wide_word[FNLEN];
   size_t length;
@@ -577,12 +583,14 @@ int GenerateWordList(const char* wordFn)
   DEBUGCODE { fprintf(stderr, "Loading words from file: %s\n", wordFn); }
 
   /* ignore the title (i.e. first line) */
-  /* (compiler complains unless we inspect return value) */
-  ret = fscanf( wordFile, "%[^\n]\n", temp_word);
-
-  while (!feof(wordFile) && (num_words < MAX_NUM_WORDS))
+  if (!fgets(temp_word, FNLEN, wordFile))
   {
-    ret = fscanf( wordFile, "%[^\n]\n", temp_word);
+    fclose(wordFile);
+    return 0;
+  }
+
+  while ((num_words < MAX_NUM_WORDS) && fgets(temp_word, FNLEN, wordFile))
+  {
     DEBUGCODE {fprintf(stderr, "temp_word = %s\n", temp_word);}
 
     /* Ignore comment lines - starting with '#' */

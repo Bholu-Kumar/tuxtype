@@ -354,3 +354,79 @@ msgstr "Volume musica"
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Speech rate %s"
 msgstr "Velocità voce %s"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "Editor delle liste di parole"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "Per aggiungere una nuova lista di parole, fai clic sul pulsante 'NEW'"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "Per rimuovere una lista, selezionala con le frecce e premi 'REMOVE' o il tasto 'DELETE'"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "Per modificare una lista, selezionala con le frecce e premi il tasto 'RETURN'"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "Per uscire dall'editor, premi 'ESC' o fai clic su 'DONE'"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "NUOVO"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "RIMUOVI"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "FATTO"
+
+#: src/editor.c
+msgid "New"
+msgstr "Nuovo"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: src/editor.c
+msgid "Done"
+msgstr "Fatto"
+
+#: src/editor.c
+msgid "OK"
+msgstr "OK"
+
+#: src/editor.c
+msgid "CANCEL"
+msgstr "ANNULLA"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/editor.c
+msgid "NEVERMIND"
+msgstr "NON IMPORTA"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "Non importa"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "Crea una nuova lista di parole"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "Digita il nome della nuova lista e premi 'OK' o 'RETURN' per salvare"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "Vuoi eliminare questa lista di parole:"

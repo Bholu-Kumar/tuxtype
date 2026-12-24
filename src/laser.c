@@ -201,6 +201,9 @@ int PlayLaserGame(int diff_level)
 	
 
 
+	T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT,
+	            gettext("Wave %d. %d lives remaining."), wave, num_cities_alive);
+
 	 //Call announcer function in thread which annonces the word to type 
 	tts_announcer_switch = 1;
 	if (!tts_announcer_thread)
@@ -624,12 +627,6 @@ int PlayLaserGame(int diff_level)
 				}
 			} else {
 				if (num_comets_alive == 0) {
-					{
-						char score_msg[96];
-						snprintf(score_msg, sizeof(score_msg),
-							 gettext("Score %d"), score);
-						T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",score_msg);
-					}
 					/* Time for the next wave! */
 
 					/* FIXME: End of level stuff goes here */
@@ -639,6 +636,13 @@ int PlayLaserGame(int diff_level)
 						/* Go on to the next wave: */
 						wave++;
 						laser_reset_level(diff_level);
+						{
+							char wave_msg[160];
+							snprintf(wave_msg, sizeof(wave_msg),
+							         gettext("Wave %d. Score %d. %d lives remaining."),
+							         wave, score, num_cities_alive);
+							T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", wave_msg);
+						}
 
 					} else {
 
@@ -1391,8 +1395,8 @@ static int tts_announcer(void *unused)
 			tts_announcer_switch = 1;
 		}
 
-			
-		
+		T4K_Tts_wait();
+
 		//Detecting the lowest letter and word on screen		
 		lowest_y = 0;
 		lowest = -1;	
@@ -1417,7 +1421,8 @@ static int tts_announcer(void *unused)
 		buffer[0] = L'\0';
 		//Adding the word to buffer
 		wcscpy(buffer,comets[lowest].word);
-		iter = wcslen(comets[lowest].word);
+		wcscat(buffer, L". ");
+		iter = wcslen(buffer);
 		
 		//Appending each letters from correct_position if word is not alphabet
 		if (1<wcslen(comets[lowest].word))
@@ -1436,9 +1441,15 @@ static int tts_announcer(void *unused)
 			pitch_and_rate = 30;
 		if (pitch_and_rate > 60)
 			pitch_and_rate = 60;
-		T4K_Tts_say(pitch_and_rate,pitch_and_rate,INTERRUPT,"%S",buffer);
+		{
+			char utf8_buf[1024];
+			if (T4K_ConvertToUTF8(buffer, utf8_buf, sizeof(utf8_buf)))
+				T4K_Tts_say(pitch_and_rate, pitch_and_rate, INTERRUPT, "%s", utf8_buf);
+		}
 
-		//Wait to finish saying the previus word
+		//Wait to finish saying the previous word
+		SDL_Delay(20);
+		T4K_Tts_wait();
 		SDL_Delay(100);
 		fprintf(stderr,"\nPos = %d",braille_letter_pos);
 			

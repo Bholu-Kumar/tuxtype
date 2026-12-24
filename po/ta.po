@@ -218,3 +218,67 @@ msgstr "விளையாட்டு இடைநிறுத்தப்ப�
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Pause Released!"
 msgstr "விளையாட்டு தொடர்ந்தது!"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "சொல் பட்டியல் திருத்தி"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "புதிய சொல் பட்டியலைச் சேர்க்க 'NEW' பொத்தானை அழுத்தவும்"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "சொல் பட்டியலை நீக்க, அம்புக்குறி பொத்தான்களால் தேர்ந்தெடுத்து 'REMOVE' பொத்தான் அல்லது 'DELETE' விசையை அழுத்தவும்"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "சொல் பட்டியலைத் திருத்த, அம்புக்குறி பொத்தான்களால் தேர்ந்தெடுத்து 'RETURN' விசையை அழுத்தவும்"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "சொல் பட்டியல் திருத்தியிலிருந்து வெளியேற 'ESC' விசையை அழுத்தவும் அல்லது 'DONE' பொத்தானை அழுத்தவும்"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "புதியது"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "நீக்கு"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "முடிந்தது"
+
+#: src/editor.c
+msgid "New"
+msgstr "புதியது"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "நீக்கு"
+
+#: src/editor.c
+msgid "Done"
+msgstr "முடிந்தது"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "ரத்து செய்"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "பரவாயில்லை"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "புதிய சொல் பட்டியலை உருவாக்கவும்"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "உங்கள் புதிய சொல் பட்டியலின் பெயரை தட்டச்சு செய்து சேமிக்க 'OK' அல்லது 'RETURN' அழுத்தவும்"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "இந்த சொல் பட்டியலை நீக்க விரும்புகிறீர்களா:"

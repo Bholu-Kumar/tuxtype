@@ -238,3 +238,79 @@ msgstr "चुका"
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Accuracy"
 msgstr "अचूकता"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "शब्द सूची संपादक"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "नवीन शब्द सूची जोडण्यासाठी 'NEW' बटणावर क्लिक करा"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "शब्द सूची काढण्यासाठी बाण बटणाने निवडून 'REMOVE' बटण किंवा 'DELETE' की दाबा"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "शब्द सूची संपादित करण्यासाठी बाण बटणाने निवडून 'RETURN' की दाबा"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "शब्द सूची संपादकातून बाहेर पडण्यासाठी 'ESC' की दाबा किंवा 'DONE' बटणावर क्लिक करा"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "नवीन"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "काढा"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "पूर्ण"
+
+#: src/editor.c
+msgid "New"
+msgstr "नवीन"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "काढा"
+
+#: src/editor.c
+msgid "Done"
+msgstr "पूर्ण"
+
+#: src/editor.c
+msgid "OK"
+msgstr "ठीक आहे"
+
+#: src/editor.c
+msgid "CANCEL"
+msgstr "रद्द करा"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "रद्द करा"
+
+#: src/editor.c
+msgid "NEVERMIND"
+msgstr "राहू द्या"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "राहू द्या"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "नवीन शब्द सूची तयार करा"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "नवीन शब्द सूचीचे नाव टाइप करा आणि जतन करण्यासाठी 'OK' किंवा 'RETURN' दाबा"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "तुम्हाला ही शब्द सूची हटवायची आहे का:"

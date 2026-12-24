@@ -238,3 +238,79 @@ msgstr "ভুল"
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Accuracy"
 msgstr "সঠিকতা"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "শব্দ তালিকা সম্পাদক"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "নতুন শব্দ তালিকা যোগ করতে 'NEW' বোতামে ক্লিক করুন"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "শব্দ তালিকা সরাতে তীর বোতাম দিয়ে নির্বাচন করে 'REMOVE' বোতাম বা 'DELETE' কী চাপুন"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "শব্দ তালিকা সম্পাদনা করতে তীর বোতাম দিয়ে নির্বাচন করে 'RETURN' কী চাপুন"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "শব্দ তালিকা সম্পাদক থেকে বের হতে 'ESC' কী চাপুন বা 'DONE' বোতামে ক্লিক করুন"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "নতুন"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "সরান"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "সম্পন্ন"
+
+#: src/editor.c
+msgid "New"
+msgstr "নতুন"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "সরান"
+
+#: src/editor.c
+msgid "Done"
+msgstr "সম্পন্ন"
+
+#: src/editor.c
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: src/editor.c
+msgid "CANCEL"
+msgstr "বাতিল"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: src/editor.c
+msgid "NEVERMIND"
+msgstr "থাক"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "থাক"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "নতুন শব্দ তালিকা তৈরি করুন"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "আপনার নতুন শব্দ তালিকার নাম টাইপ করুন এবং সংরক্ষণ করতে 'OK' বা 'RETURN' চাপুন"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "আপনি কি এই শব্দ তালিকাটি মুছে ফেলতে চান:"

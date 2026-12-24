@@ -350,3 +350,79 @@ msgstr "ସଙ୍ଗୀତ ଶବ୍ଦ"
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Speech rate %s"
 msgstr "କହିବା ଗତି %s"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "ଶବ୍ଦ ତାଲିକା ସମ୍ପାଦକ"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "ନୂଆ ଶବ୍ଦ ତାଲିକା ଯୋଗ କରିବାକୁ 'NEW' ବଟନ କ୍ଲିକ୍ କରନ୍ତୁ"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "ଶବ୍ଦ ତାଲିକା ହଟାଇବାକୁ ତୀର ବଟନ୍ ଦ୍ୱାରା ବାଛି 'REMOVE' ବଟନ୍ କିମ୍ବା 'DELETE' କୀ ଦବାନ୍ତୁ"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "ଶବ୍ଦ ତାଲିକା ସମ୍ପାଦନା କରିବାକୁ ତୀର ବଟନ୍ ଦ୍ୱାରା ବାଛି 'RETURN' କୀ ଦବାନ୍ତୁ"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "ଶବ୍ଦ ତାଲିକା ସମ୍ପାଦକରୁ ବାହାରିବାକୁ 'ESC' କୀ ଦବାନ୍ତୁ କିମ୍ବା 'DONE' ବଟନ୍ କ୍ଲିକ୍ କରନ୍ତୁ"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "ନୂଆ"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "ହଟାଅ"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "ସମ୍ପୂର୍ଣ୍ଣ"
+
+#: src/editor.c
+msgid "New"
+msgstr "ନୂଆ"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "ହଟାଅ"
+
+#: src/editor.c
+msgid "Done"
+msgstr "ସମ୍ପୂର୍ଣ୍ଣ"
+
+#: src/editor.c
+msgid "OK"
+msgstr "ଠିକ୍ ଅଛି"
+
+#: src/editor.c
+msgid "CANCEL"
+msgstr "ବାତିଲ୍"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "ବାତିଲ୍"
+
+#: src/editor.c
+msgid "NEVERMIND"
+msgstr "ଥାଉ"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "ଥାଉ"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "ନୂଆ ଶବ୍ଦ ତାଲିକା ତିଆରି କରନ୍ତୁ"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "ନୂଆ ଶବ୍ଦ ତାଲିକାର ନାମ ଟାଇପ୍ କରି ସଞ୍ଚୟ କରିବାକୁ 'OK' କିମ୍ବା 'RETURN' ଦବାନ୍ତୁ"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "ଆପଣ ଏହି ଶବ୍ଦ ତାଲିକାକୁ ବିଲୋପ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି:"

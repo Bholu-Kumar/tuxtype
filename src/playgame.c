@@ -309,11 +309,9 @@ int PlayCascade(int diflevel)
   LOG( " starting game \n ");
 
   /* Call announcer function in thread which annonce the word to type.
-     Thread is always created (after all early-return paths) and idles until
-     settings.tts is enabled, so F5 mid-game starts announcing immediately. */
+     Thread is created after initial level setup so startup lives announcement
+     is queued first and not interrupted. */
   tts_announcer_switch = 1;
-  if (!tts_announcer_thread)
-    tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
 
   TuxInput_BeginSession(T4K_GetWindow(), NULL, settings.braille != 0);
 
@@ -395,6 +393,15 @@ int PlayCascade(int diflevel)
       }
 
       setup_new_level = 0;
+
+      if (curlevel == 0)
+      {
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT,
+                    gettext("Level %d. %d lives remaining."), curlevel + 1, curlives);
+      }
+
+      if (!tts_announcer_thread)
+        tts_announcer_thread = SDL_CreateThread(tts_announcer, "tts", &struct_with_data_address);
 
       LOG( "->>PLAYING THE GAME\n" );
 
@@ -691,9 +698,10 @@ int PlayCascade(int diflevel)
           yamp = 0;
           won_level = 0;
           {
-            char lvl_msg[160];
+            char lvl_msg[192];
             snprintf(lvl_msg, sizeof(lvl_msg),
-                     gettext("Congratulation! Welcome to level %d!"), curlevel + 1);
+                     gettext("Congratulation! Welcome to level %d! %d lives remaining. %d fish remaining."),
+                     curlevel + 1, curlives, fish_left);
             T4K_Tts_say(DEFAULT_VALUE,DEFAULT_VALUE,INTERRUPT,"%s",lvl_msg);
           }
         }

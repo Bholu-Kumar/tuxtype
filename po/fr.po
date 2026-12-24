@@ -197,3 +197,79 @@ msgstr "Erreurs"
 #: data/menus/main_menu.xml src/titlescreen.c src/pause.c
 msgid "Accuracy"
 msgstr "Précision"
+
+#: src/editor.c
+msgid "Word List Editor"
+msgstr "Éditeur de listes de mots"
+
+#: src/editor.c
+msgid "To add a new word list, click the 'NEW' button"
+msgstr "Pour ajouter une nouvelle liste de mots, cliquez sur le bouton 'NEW'"
+
+#: src/editor.c
+msgid "To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"
+msgstr "Pour supprimer une liste, sélectionnez-la avec les flèches puis cliquez sur 'REMOVE' ou appuyez sur 'DELETE'"
+
+#: src/editor.c
+msgid "To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"
+msgstr "Pour modifier une liste, sélectionnez-la avec les flèches puis appuyez sur 'RETURN'"
+
+#: src/editor.c
+msgid "To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"
+msgstr "Pour quitter l'éditeur de listes, appuyez sur 'ESC' ou cliquez sur le bouton 'DONE'"
+
+#: src/editor.c
+msgid "NEW"
+msgstr "NOUVEAU"
+
+#: src/editor.c
+msgid "REMOVE"
+msgstr "SUPPRIMER"
+
+#: src/editor.c
+msgid "DONE"
+msgstr "TERMINÉ"
+
+#: src/editor.c
+msgid "New"
+msgstr "Nouveau"
+
+#: src/editor.c
+msgid "Remove"
+msgstr "Supprimer"
+
+#: src/editor.c
+msgid "Done"
+msgstr "Terminé"
+
+#: src/editor.c
+msgid "OK"
+msgstr "OK"
+
+#: src/editor.c
+msgid "CANCEL"
+msgstr "ANNULER"
+
+#: src/editor.c
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/editor.c
+msgid "NEVERMIND"
+msgstr "PEU IMPORTE"
+
+#: src/editor.c
+msgid "Nevermind"
+msgstr "Peu importe"
+
+#: src/editor.c
+msgid "Create a New Wordlist"
+msgstr "Créer une nouvelle liste de mots"
+
+#: src/editor.c
+msgid "Type the name of your new wordlist and press 'ok' or 'RETURN' to save"
+msgstr "Tapez le nom de votre nouvelle liste et appuyez sur 'OK' ou 'RETURN' pour enregistrer"
+
+#: src/editor.c
+msgid "Do you want to delete this wordlist:"
+msgstr "Voulez-vous supprimer cette liste de mots :"

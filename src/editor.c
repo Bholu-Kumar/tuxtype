@@ -37,6 +37,29 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "editor.h"
 #include "typing_input.h"
 
+static void get_editor_words_dir(char *wordsDir, size_t size)
+{
+  if (!settings.use_english && settings.theme_data_path[0] != '\0')
+  {
+    snprintf(wordsDir, size, "%s/words", settings.theme_data_path);
+    if (CheckFile(wordsDir))
+    {
+      DEBUGCODE { fprintf(stderr, "Theme wordlist path found: %s\n", wordsDir); }
+      return;
+    }
+  }
+
+  snprintf(wordsDir, size, "%s/words", settings.user_settings_path);
+  if (CheckFile(wordsDir))
+  {
+    DEBUGCODE { fprintf(stderr, "User specific wordlist path found: %s\n", wordsDir); }
+    return;
+  }
+
+  DEBUGCODE { fprintf(stderr, "Editor: checking directory: %s/words\n", settings.var_data_path); }
+  snprintf(wordsDir, size, "%s/words", settings.var_data_path);
+}
+
 
 void ChooseListToEdit(void)
 {
@@ -44,6 +67,7 @@ void ChooseListToEdit(void)
   SDL_Surface* remove_button = NULL;
   SDL_Surface* done_button = NULL;
   SDL_Surface *NEW = NULL, *REMOVE = NULL, *DONE = NULL;
+  SDL_Surface *NEW_white = NULL, *REMOVE_white = NULL, *DONE_white = NULL;
   //this is text:
   SDL_Surface *directions[5] = {NULL};
 	//buttons for left + right
@@ -57,6 +81,9 @@ void ChooseListToEdit(void)
   int stop = 0;
   int loc = 0;
   int old_loc = 1;
+  int selected_btn = -1;
+  int old_selected_btn = -1;
+  int initial_announce = 1;
   int num_lists = 0;
   int i, j = 0;
   int redraw = 0;
@@ -88,17 +115,7 @@ void ChooseListToEdit(void)
 
 
   //Try to open a directory for modifiable word lists:
-
-  sprintf(wordsDir, "%s/words", settings.user_settings_path);
-  if (CheckFile(wordsDir))
-  {
-    DEBUGCODE { fprintf(stderr, "User specific wordlist path found: %s\n", wordsDir); }
-  }
-  else
-  {
-    DEBUGCODE { fprintf(stderr , "Editor: checking directory: %s/words", settings.var_data_path); }
-    sprintf(wordsDir , "%s/words" , settings.var_data_path);
-  }
+  get_editor_words_dir(wordsDir, sizeof(wordsDir));
   lists_dir = opendir(wordsDir);
 
   if (!lists_dir)
@@ -158,17 +175,20 @@ void ChooseListToEdit(void)
   }
  
   /* Render text and instructions */
-  directions[0] = BlackOutline(gettext_noop("Word List Editor"), 20, &yellow);
-  directions[1] = BlackOutline(gettext_noop("To add a new word list, click the 'NEW' button"), 11, &white);
-  directions[2] = BlackOutline(gettext_noop("To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"), 11, &white);
-  directions[3] = BlackOutline(gettext_noop("To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"), 11, &white);
-  directions[4] = BlackOutline(gettext_noop("To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"), 11, &white);	
+  directions[0] = BlackOutline(_("Word List Editor"), 20, &yellow);
+  directions[1] = BlackOutline(_("To add a new word list, click the 'NEW' button"), 11, &white);
+  directions[2] = BlackOutline(_("To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"), 11, &white);
+  directions[3] = BlackOutline(_("To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"), 11, &white);
+  directions[4] = BlackOutline(_("To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"), 11, &white);	
 
   max_title_size = BlackOutline(gettext_noop("WWWWWWWWW"), DEFAULT_MENU_FONT_SIZE, &yellow);
 
-  NEW = BlackOutline(gettext_noop("NEW"), 25, &yellow);
-  DONE = BlackOutline(gettext_noop("DONE"), 25, &yellow);
-  REMOVE = BlackOutline(gettext_noop("REMOVE"), 25, &yellow);
+  NEW = BlackOutline(_("NEW"), 25, &yellow);
+  DONE = BlackOutline(_("DONE"), 25, &yellow);
+  REMOVE = BlackOutline(_("REMOVE"), 25, &yellow);
+  NEW_white = BlackOutline(_("NEW"), 25, &white);
+  DONE_white = BlackOutline(_("DONE"), 25, &white);
+  REMOVE_white = BlackOutline(_("REMOVE"), 25, &white);
 
   /* Load image of new/remove/done buttons: */
   new_button = LoadImage("wordlist_button.png", IMG_ALPHA);
@@ -279,8 +299,9 @@ void ChooseListToEdit(void)
           if (inRect(button_rect[Remove], event.button.x, event.button.y))
           {
             //pop up something?
-            ChooseRemoveList(list_titles[loc], file_names[loc]);
-            change = 1;
+            if (ChooseRemoveList(list_titles[loc], file_names[loc]))
+              change = 1;
+            redraw = 1;
           }
 
           if (inRect(button_rect[Done], event.button.x, event.button.y)) 
@@ -294,8 +315,9 @@ void ChooseListToEdit(void)
           if (event.key.key == SDLK_BACKSPACE)
           {
             //Remove wordlist
-            ChooseRemoveList(list_titles[loc], file_names[loc]);
-            change = 1;
+            if (ChooseRemoveList(list_titles[loc], file_names[loc]))
+              change = 1;
+            redraw = 1;
           }
 
           if (event.key.key == SDLK_ESCAPE)
@@ -304,19 +326,56 @@ void ChooseListToEdit(void)
             break; 
           }
 
-          // User going to actual word editing:
+          if (event.key.key == SDLK_TAB)
+          {
+            if (event.key.mod & SDL_KMOD_SHIFT)
+              selected_btn = (selected_btn <= 0) ? Done : (selected_btn - 1);
+            else
+              selected_btn = (selected_btn < 0) ? New : ((selected_btn + 1) % 3);
+
+            if (selected_btn == New)
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("New"));
+            else if (selected_btn == Remove)
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("Remove"));
+            else if (selected_btn == Done)
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _("Done"));
+            redraw = 1;
+            break;
+          }
+
+          // User going to actual word editing or activating Tab-selected button:
           if ((event.key.key == SDLK_RETURN)
            || (event.key.key == SDLK_SPACE))
           {
-            EditWordList(file_names[loc]);
-            loc = 0;
-            redraw = 1;
+            if (selected_btn == New)
+            {
+              change = CreateNewWordList();
+              if (!change)
+                redraw = 1;
+            }
+            else if (selected_btn == Remove)
+            {
+              if (ChooseRemoveList(list_titles[loc], file_names[loc]))
+                change = 1;
+              redraw = 1;
+            }
+            else if (selected_btn == Done)
+            {
+              stop = 1;
+            }
+            else
+            {
+              EditWordList(file_names[loc]);
+              loc = 0;
+              redraw = 1;
+            }
             break;
           }
           // Go to top of previous page:
           if ((event.key.key == SDLK_LEFT)
            || (event.key.key == SDLK_PAGEUP))
           {
+            selected_btn = -1;
             if (loc - (loc % 8) - 8 >= 0)
               loc = loc - (loc % 8) - 8;
           }
@@ -324,18 +383,21 @@ void ChooseListToEdit(void)
           if ((event.key.key == SDLK_RIGHT)
            || (event.key.key == SDLK_PAGEDOWN))
           {
+            selected_btn = -1;
             if (loc - (loc % 8) + 8 < num_lists)
               loc = (loc - (loc % 8) + 8);
           }
 
           if (event.key.key == SDLK_UP)
           {
+            selected_btn = -1;
             if (loc > 0)
               loc--;
           }
 
           if (event.key.key == SDLK_DOWN)
           {
+            selected_btn = -1;
             if (loc + 1 < num_lists)
               loc++;
           }
@@ -420,7 +482,7 @@ void ChooseListToEdit(void)
 
 
     /* Redraw if a different menu entry is selected: */
-    if (old_loc != loc || redraw == 1)
+    if (old_loc != loc || old_selected_btn != selected_btn || redraw == 1)
     {
       int start;
 
@@ -432,11 +494,11 @@ void ChooseListToEdit(void)
         SDL_BlitSurface( directions[i], NULL, screen, &directions_Rect[i]);
 
       SDL_BlitSurface(new_button, NULL, screen, &button_rect[New]);
-      SDL_BlitSurface(NEW, NULL, screen, &button_text_rect[New]);
+      SDL_BlitSurface((selected_btn == New) ? NEW : NEW_white, NULL, screen, &button_text_rect[New]);
       SDL_BlitSurface(remove_button, NULL, screen, &button_rect[Remove]);
-      SDL_BlitSurface(REMOVE, NULL, screen, &button_text_rect[Remove]);
+      SDL_BlitSurface((selected_btn == Remove) ? REMOVE : REMOVE_white, NULL, screen, &button_text_rect[Remove]);
       SDL_BlitSurface(done_button, NULL, screen, &button_rect[Done]);
-      SDL_BlitSurface(DONE, NULL, screen, &button_text_rect[Done]);
+      SDL_BlitSurface((selected_btn == Done) ? DONE : DONE_white, NULL, screen, &button_text_rect[Done]);
 
       start = loc - (loc % 8);
 
@@ -455,11 +517,30 @@ void ChooseListToEdit(void)
       if (start + 8 < num_lists) 
         SDL_BlitSurface(right, NULL, screen, &rightRect);
 
-      T4K_PresentScreen(); 
+      T4K_PresentScreen();
+
+      if (initial_announce)
+      {
+        initial_announce = 0;
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s.", _("Word List Editor"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To add a new word list, click the 'NEW' button"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To remove a word list, select the wordlist with the arrow buttons, then click the 'REMOVE' button or the 'DELETE' key"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To edit a word list, select the wordlist with the arrow buttons, then press the 'RETURN' key"));
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("To exit Word List Editor, press the 'ESC' key, or click on the 'DONE' button"));
+        if (loc >= 0 && loc < num_lists && list_titles[loc])
+          T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s", _(list_titles[loc]));
+      }
+      else if (selected_btn == -1 && (old_loc != loc || old_selected_btn != selected_btn) &&
+          loc >= 0 && loc < num_lists && list_titles[loc])
+      {
+        T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s", _(list_titles[loc]));
+      }
+
       redraw = 0;
     }
     SDL_Delay(40);
     old_loc = loc;
+    old_selected_btn = selected_btn;
   }
 
   /* Cleanup all dynamically-allocated memory: */
@@ -493,6 +574,12 @@ void ChooseListToEdit(void)
     SDL_FreeSurface(REMOVE);
   if(DONE)
     SDL_FreeSurface(DONE);
+  if(NEW_white)
+    SDL_FreeSurface(NEW_white);
+  if(REMOVE_white)
+    SDL_FreeSurface(REMOVE_white);
+  if(DONE_white)
+    SDL_FreeSurface(DONE_white);
   if(left)
     SDL_FreeSurface(left);
   if(right)
@@ -530,20 +617,12 @@ void EditWordList(char* words_file)
   char fn[FNLEN];
   char wordsDir[FNLEN];
   char words_in_list[MAX_NUM_WORDS][MAX_WORD_SIZE + 1];
+  memset(words_in_list, 0, sizeof(words_in_list));
 
   wchar_t temp[MAX_WORD_SIZE + 1];
 
   // get appropriate directory
-  sprintf(wordsDir, "%s/words", settings.user_settings_path);
-  if (CheckFile(wordsDir))
-  {
-    DEBUGCODE { fprintf(stderr, "User specific wordlist path found: %s\n", wordsDir); }
-  }
-  else
-  {
-    DEBUGCODE { fprintf(stderr , "Editor: checking directory: %s/words", settings.var_data_path); }
-    sprintf(wordsDir , "%s/words" , settings.var_data_path);
-  }
+  get_editor_words_dir(wordsDir, sizeof(wordsDir));
 
 
   //We should be able to use GenerateWordList() in place of this next block:
@@ -691,10 +770,14 @@ void EditWordList(char* words_file)
 
           for (size_t d = 0; d < decoded_len; d++)
           {
-            if (listening_for_new_word)
+            if (listening_for_new_word || number_of_words <= 1)
             {
-              loc = number_of_words - 1;
-              number_of_words++;
+              loc = (number_of_words > 0) ? (number_of_words - 1) : 0;
+              if (number_of_words == 0)
+                number_of_words = 2;
+              else
+                number_of_words++;
+              words_in_list[loc + 1][0] = '\0';
               listening_for_new_word = 0;
               len = 0;
             }
@@ -851,12 +934,12 @@ void EditWordList(char* words_file)
             break;
           }
 
-          if (event.key.key == SDLK_RETURN)
+          if (event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER)
           {
             DEBUGCODE
             { fprintf(stderr, "number of words: %i", number_of_words); }
 
-            if (number_of_words < MAX_WORD_LISTS)
+            if (number_of_words < MAX_NUM_WORDS)
               listening_for_new_word = 1;
             else
               LOG("Couldn't add new word, this wordlist is full.\n");
@@ -971,9 +1054,11 @@ int CreateNewWordList(void)
   int len = 0; //len = length, 
   int i = 0; //i = checks for keydown
   int redraw = 1;
+  int selected_btn = -1; /* -1 = none, 0 = OK, 1 = CANCEL */
   SDL_Surface* OK_button = NULL;
   SDL_Surface* CANCEL_button = NULL;
   SDL_Surface *OK = NULL, *CANCEL = NULL;
+  SDL_Surface *OK_white = NULL, *CANCEL_white = NULL;
   SDL_Surface *NewWordlist = NULL;
   SDL_Surface *Direction1 = NULL;
   SDL_Surface *Direction2 = NULL;
@@ -993,16 +1078,7 @@ int CreateNewWordList(void)
   LOG("Enter CreateNewWordList()\n");
 
   // get appropriate directory
-  sprintf(wordsDir, "%s/words", settings.user_settings_path);
-  if (CheckFile(wordsDir))
-  {
-    DEBUGCODE { fprintf(stderr, "User specific wordlist path found: %s\n", wordsDir); }
-  }
-  else
-  {
-    DEBUGCODE { fprintf(stderr , "Editor: checking directory: %s/words", settings.var_data_path); }
-    sprintf(wordsDir , "%s/words" , settings.var_data_path);
-  }
+  get_editor_words_dir(wordsDir, sizeof(wordsDir));
 
 
   //Creates a box thing, tells user to enter in name of list.  Click OK, or CANCEL
@@ -1010,6 +1086,8 @@ int CreateNewWordList(void)
 
   OK = BlackOutline(_("OK"), 25, &yellow);
   CANCEL = BlackOutline(_("CANCEL"), 25, &yellow);
+  OK_white = BlackOutline(_("OK"), 25, &white);
+  CANCEL_white = BlackOutline(_("CANCEL"), 25, &white);
   OK_button = LoadImage("wordlist_button.png", IMG_ALPHA);
   CANCEL_button = LoadImage("wordlist_button.png", IMG_ALPHA);
   Direction1 = BlackOutline(_("Create a New Wordlist"), 20, &yellow);
@@ -1029,19 +1107,22 @@ int CreateNewWordList(void)
   SDL_BlitSurface(OK_button, NULL, screen, &OK_rect);
   OK_rect_text.x = screen->w/4 + (OK_button->w/2) - OK->w/2;
   OK_rect_text.y =  screen->h/3 * 2 + (OK -> h/2);
-  SDL_BlitSurface(OK, NULL, screen, &OK_rect_text);
+  SDL_BlitSurface(OK_white, NULL, screen, &OK_rect_text);
 
   CANCEL_rect.x = screen->w/4 * 2; CANCEL_rect.y = screen->h/3 * 2;
   SDL_BlitSurface(CANCEL_button, NULL, screen, &CANCEL_rect);
   CANCEL_rect_text.x = screen->w/4 * 2 + (CANCEL_button->w/2 - CANCEL->w/2);
   CANCEL_rect_text.y =  screen->h/3 * 2 + (CANCEL->h/2);
-  SDL_BlitSurface(CANCEL, NULL, screen, &CANCEL_rect_text);
+  SDL_BlitSurface(CANCEL_white, NULL, screen, &CANCEL_rect_text);
 
   Text.y = screen->h / 2;
   Text.w = Text.h =  0; 
   Text.x = screen->w /2;
 
   T4K_PresentScreen();
+
+  T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s.", _("Create a New Wordlist"));
+  T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, APPEND, "%s.", _("Type the name of your new wordlist and press 'ok' or 'RETURN' to save"));
 
   /*Main Loop*/
   TuxInput_BeginSession(T4K_GetWindow(), NULL, false);
@@ -1122,8 +1203,20 @@ int CreateNewWordList(void)
               stop = 1;
               break;
 
-            case SDLK_RETURN:  //does same thing as pressing OK
-              if (len == 0)
+            case SDLK_TAB:
+              selected_btn = (selected_btn < 0) ? 0 : (1 - selected_btn);
+              T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s",
+                          (selected_btn == 0) ? _("OK") : _("Cancel"));
+              redraw = 1;
+              break;
+
+            case SDLK_RETURN:  //does same thing as pressing OK (or Cancel if selected)
+            case SDLK_KP_ENTER:
+              if (selected_btn == 1)
+              {
+                stop = 1;
+              }
+              else if (len == 0)
               {
                 LOG("Word list name needs non-zero length\n");
               }
@@ -1158,13 +1251,13 @@ int CreateNewWordList(void)
       SDL_BlitSurface(OK_button, NULL, screen, &OK_rect);
       OK_rect_text.x = screen->w/4 + (OK_button->w/2) - OK->w/2;
       OK_rect_text.y =  screen->h/3 * 2 + (OK -> h/2);
-      SDL_BlitSurface(OK, NULL, screen, &OK_rect_text);
+      SDL_BlitSurface((selected_btn == 0) ? OK : OK_white, NULL, screen, &OK_rect_text);
 
       CANCEL_rect.x = screen->w/4 * 2; CANCEL_rect.y = screen->h/3 * 2;
       SDL_BlitSurface(CANCEL_button, NULL, screen, &CANCEL_rect);
       CANCEL_rect_text.x = screen->w/4 * 2 + (CANCEL_button->w/2 - CANCEL->w/2);
       CANCEL_rect_text.y =  screen->h/3 * 2 + (CANCEL->h/2);
-      SDL_BlitSurface(CANCEL, NULL, screen, &CANCEL_rect_text);
+      SDL_BlitSurface((selected_btn == 1) ? CANCEL : CANCEL_white, NULL, screen, &CANCEL_rect_text);
 
       Text.y = screen->h / 2;
       Text.w = Text.h =  0; 
@@ -1215,6 +1308,10 @@ int CreateNewWordList(void)
     SDL_FreeSurface(OK);
   if(CANCEL)
     SDL_FreeSurface(CANCEL);
+  if(OK_white)
+    SDL_FreeSurface(OK_white);
+  if(CANCEL_white)
+    SDL_FreeSurface(CANCEL_white);
   if(NewWordlist)
     SDL_FreeSurface(NewWordlist);
   if(Direction1)
@@ -1233,9 +1330,12 @@ int ChooseRemoveList(char *name, char *filename)
 
   int stop = 0;
   int result = 0;
+  int selected_btn = -1; /* -1 = none, 0 = OK, 1 = NEVERMIND */
+  int redraw = 1;
   SDL_Surface* OK_button = NULL;
   SDL_Surface* CANCEL_button = NULL;
   SDL_Surface* OK = NULL, *CANCEL = NULL;
+  SDL_Surface* OK_white = NULL, *CANCEL_white = NULL;
   SDL_Surface* Directions = NULL;
   SDL_Surface* wordname = NULL;
   SDL_Rect wordname_rect;
@@ -1247,6 +1347,8 @@ int ChooseRemoveList(char *name, char *filename)
 
   OK = BlackOutline(_("OK"), 25, &yellow);
   CANCEL = BlackOutline(_("NEVERMIND"), 25, &yellow);
+  OK_white = BlackOutline(_("OK"), 25, &white);
+  CANCEL_white = BlackOutline(_("NEVERMIND"), 25, &white);
 
   OK_button = LoadImage("wordlist_button.png", IMG_ALPHA);
   CANCEL_button = LoadImage("wordlist_button.png", IMG_ALPHA);
@@ -1260,14 +1362,14 @@ int ChooseRemoveList(char *name, char *filename)
   SDL_BlitSurface(OK_button, NULL, screen, &OK_rect);
   OK_rect_text.x = screen->w/4 + (OK_button->w/2) - OK->w/2;
   OK_rect_text.y =  screen->h/3 * 2 + (OK -> h/2);
-  SDL_BlitSurface(OK, NULL, screen, &OK_rect_text);
+  SDL_BlitSurface(OK_white, NULL, screen, &OK_rect_text);
 
   CANCEL_rect.x = screen->w/4 * 2;
   CANCEL_rect.y = screen->h/3 * 2;
   SDL_BlitSurface(CANCEL_button, NULL, screen, &CANCEL_rect);
   CANCEL_rect_text.x = screen->w/4 * 2 + (CANCEL_button->w/2 - CANCEL->w/2);
   CANCEL_rect_text.y =  screen->h/3 * 2 + (CANCEL->h/2);
-  SDL_BlitSurface(CANCEL, NULL, screen, &CANCEL_rect_text);
+  SDL_BlitSurface(CANCEL_white, NULL, screen, &CANCEL_rect_text);
 
   Directions_rect.x = screen->w/2 - (Directions->w/2);
   Directions_rect.y = screen->h/3;
@@ -1279,13 +1381,19 @@ int ChooseRemoveList(char *name, char *filename)
 
   T4K_PresentScreen();
 
+  T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s %s",
+              _("Do you want to delete this wordlist:"), name ? _(name) : "");
+
   while (!stop) 
   {
     while (SDL_PollEvent(&event)) 
     {
-      /* FIXME should handle other events - Escape, SDL_WindowClose, etc. */
       switch (event.type)
       {
+        case SDL_EVENT_QUIT:
+          exit(0);
+          break;
+
         case SDL_EVENT_MOUSE_BUTTON_DOWN: 
           if (inRect(OK_rect, event.button.x, event.button.y)) 
           {
@@ -1299,9 +1407,56 @@ int ChooseRemoveList(char *name, char *filename)
             stop = 1;
           }
           break;
+
+        case SDL_EVENT_KEY_DOWN:
+          if (event.key.key == SDLK_ESCAPE)
+          {
+            result = 0;
+            stop = 1;
+          }
+          else if (event.key.key == SDLK_TAB ||
+                   event.key.key == SDLK_LEFT ||
+                   event.key.key == SDLK_RIGHT)
+          {
+            selected_btn = (selected_btn < 0) ? 0 : (1 - selected_btn);
+            T4K_Tts_say(DEFAULT_VALUE, DEFAULT_VALUE, INTERRUPT, "%s",
+                        (selected_btn == 0) ? _("OK") : _("Nevermind"));
+            redraw = 1;
+          }
+          else if (event.key.key == SDLK_RETURN || event.key.key == SDLK_KP_ENTER)
+          {
+            if (selected_btn == 0)
+            {
+              RemoveList(filename);
+              result = 1;
+              stop = 1;
+            }
+            else if (selected_btn == 1)
+            {
+              result = 0;
+              stop = 1;
+            }
+          }
+          break;
+
         default: {}
       }
     }
+
+    if (!stop && redraw)
+    {
+      SDL_BlitSurface(CurrentBkgd(), NULL, screen, NULL);
+      SDL_BlitSurface(OK_button, NULL, screen, &OK_rect);
+      SDL_BlitSurface((selected_btn == 0) ? OK : OK_white, NULL, screen, &OK_rect_text);
+      SDL_BlitSurface(CANCEL_button, NULL, screen, &CANCEL_rect);
+      SDL_BlitSurface((selected_btn == 1) ? CANCEL : CANCEL_white, NULL, screen, &CANCEL_rect_text);
+      SDL_BlitSurface(Directions, NULL, screen, &Directions_rect);
+      SDL_BlitSurface(wordname, NULL, screen, &wordname_rect);
+
+      T4K_PresentScreen();
+      redraw = 0;
+    }
+    SDL_Delay(40);
   }/*end user event handling **/
 
   //we free stuff
@@ -1309,6 +1464,8 @@ int ChooseRemoveList(char *name, char *filename)
   SDL_FreeSurface(CANCEL_button);
   SDL_FreeSurface(OK);
   SDL_FreeSurface(CANCEL);
+  SDL_FreeSurface(OK_white);
+  SDL_FreeSurface(CANCEL_white);
   SDL_FreeSurface(Directions);
   SDL_FreeSurface(wordname);
   OK = CANCEL = OK_button = CANCEL_button = NULL;
@@ -1323,16 +1480,7 @@ int RemoveList(char* words_file)
   char wordsDir[FNLEN];
   LOG("Enter RemoveList()\n");
   // get appropriate directory
-  sprintf(wordsDir, "%s/words", settings.user_settings_path);
-  if (CheckFile(wordsDir))
-  {
-    DEBUGCODE { fprintf(stderr, "User specific wordlist path found: %s\n", wordsDir); }
-  }
-  else
-  {
-    DEBUGCODE { fprintf(stderr , "Editor: checking directory: %s/words", settings.var_data_path); }
-    sprintf(wordsDir , "%s/words" , settings.var_data_path);
-  }
+  get_editor_words_dir(wordsDir, sizeof(wordsDir));
 
   sprintf(fn , "%s/%s" , wordsDir, words_file);
 
